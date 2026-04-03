@@ -3,7 +3,6 @@ import { ImageCluster } from "@/components/ImageCluster";
 import { PaperLabel } from "@/components/PaperLabel";
 import { MagnifyingCursor } from "@/components/MagnifyingCursor";
 import { usePaperSound } from "@/hooks/usePaperSound";
-import deskBg from "@assets/Cluttered_desk_of_a_journalist_in_action_(1)_1775217340663.png";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
 import img02 from "@assets/XR-Explorer_0020_Layer-28_1775200518773.png";
@@ -47,8 +46,10 @@ const TEXT_DIM = "hsl(220 8% 62%)";
 const ACCENT = "hsl(4 78% 44%)";
 const BORDER = "hsl(36 14% 80%)";
 
+const deskBgUrl = `${import.meta.env.BASE_URL}desk-bg.png`;
+
 const BG_SHARED = {
-  backgroundImage: `url(${deskBg})`,
+  backgroundImage: `url(${deskBgUrl})`,
   backgroundSize: "cover",
   backgroundPosition: "center top",
   backgroundRepeat: "no-repeat" as const,

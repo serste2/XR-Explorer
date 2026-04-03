@@ -16,15 +16,16 @@ export function usePaperSound() {
     return ctx;
   }
 
+  // dur: total swipe duration in seconds — scales with cluster size
   function playSwipe(
     delayMs: number,
     pitchFactor: number,
     volume: number,
+    dur: number,
     addBass: boolean,
   ) {
     const ctx = getCtx();
     const t0 = ctx.currentTime + Math.max(0, delayMs) / 1000;
-    const dur = 0.16 + rand01() * 0.04;
 
     const bufLen = Math.ceil(ctx.sampleRate * (dur + 0.04));
     const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
@@ -51,10 +52,12 @@ export function usePaperSound() {
     lp.frequency.value = 4000 * pitchFactor;
     lp.Q.value = 0.5;
 
+    // attack 24 ms → hold to 15 % of dur → decay to end
+    const holdEnd = t0 + Math.max(0.048, dur * 0.15);
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t0);
     gain.gain.linearRampToValueAtTime(volume * 0.38, t0 + 0.024);
-    gain.gain.setValueAtTime(volume * 0.38, t0 + 0.048);
+    gain.gain.setValueAtTime(volume * 0.38, holdEnd);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
     src.connect(hp);
@@ -67,11 +70,11 @@ export function usePaperSound() {
     src.stop(t0 + dur + 0.025);
 
     if (addBass) {
-      const bassLen = Math.ceil(ctx.sampleRate * 0.14);
+      const bassLen = Math.ceil(ctx.sampleRate * Math.min(0.28, dur * 0.7));
       const bassBuf = ctx.createBuffer(1, bassLen, ctx.sampleRate);
       const bassData = bassBuf.getChannelData(0);
-      for (let i = 0; i < bassLen; i++) {
-        bassData[i] = rand01() * 2 - 1;
+      for (let j = 0; j < bassLen; j++) {
+        bassData[j] = rand01() * 2 - 1;
       }
       const bassSrc = ctx.createBufferSource();
       bassSrc.buffer = bassBuf;
@@ -84,21 +87,25 @@ export function usePaperSound() {
       const bassGain = ctx.createGain();
       bassGain.gain.setValueAtTime(0.0001, t0);
       bassGain.gain.linearRampToValueAtTime(volume * 0.25, t0 + 0.018);
-      bassGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(0.28, dur * 0.7));
 
       bassSrc.connect(bassLp);
       bassLp.connect(bassGain);
       bassGain.connect(ctx.destination);
       bassSrc.start(t0);
-      bassSrc.stop(t0 + 0.16);
+      bassSrc.stop(t0 + Math.min(0.30, dur * 0.72));
     }
   }
 
-  // delaysMs: the exact per-image animation delays in milliseconds,
-  // sourced directly from ImageCluster's scatter positions.
+  // delaysMs: exact per-image animation delays sourced from scatter positions.
+  // Each swipe fires at the moment its image starts moving.
+  // Swipe duration scales with total cluster size so bigger spreads sound heavier.
   function play(delaysMs: number[]) {
     const count = Math.min(delaysMs.length, 7);
     const baseVol = (0.28 + (count / 7) * 0.52) * 0.30;
+
+    // duration per swipe: ~180 ms for 1 image → ~480 ms for 7 images
+    const baseDur = 0.14 + (count / 7) * 0.34;
     const addBassIdx = count >= 5 ? count - 1 : -1;
 
     for (let i = 0; i < count; i++) {
@@ -106,7 +113,8 @@ export function usePaperSound() {
       const pitch = 0.82 + rand01() * 0.38;
       const fadeFactor = Math.pow(0.88, i);
       const vol = baseVol * (0.72 + rand01() * 0.28) * fadeFactor;
-      playSwipe(delayMs, pitch, vol, i === addBassIdx);
+      const dur = baseDur + rand01() * 0.04;
+      playSwipe(delayMs, pitch, vol, dur, i === addBassIdx);
     }
   }
 
