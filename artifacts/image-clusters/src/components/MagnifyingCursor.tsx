@@ -4,9 +4,11 @@ interface MagnifyingCursorProps {
   active: boolean;
 }
 
-const TEAL = "hsl(178 100% 55%)";
-const TEAL_DIM = "hsl(178 80% 55% / 0.45)";
-const TEAL_GLOW = "hsl(178 100% 65% / 0.55)";
+const COOL = "hsl(204 88% 62%)";
+const COOL_GLOW = "hsl(204 88% 62% / 0.45)";
+const WARM = "hsl(30 92% 60%)";
+const WARM_GLOW = "hsl(30 92% 60% / 0.45)";
+const TRANSITION = "stroke 0.55s cubic-bezier(0.4,0,0.2,1)";
 
 export function MagnifyingCursor({ active }: MagnifyingCursorProps) {
   const [pos, setPos] = useState({ x: -300, y: -300 });
@@ -30,126 +32,66 @@ export function MagnifyingCursor({ active }: MagnifyingCursorProps) {
     };
   }, []);
 
-  if (!active) return null;
+  useEffect(() => {
+    document.body.style.cursor = "none";
+    return () => { document.body.style.cursor = ""; };
+  }, []);
 
-  const size = 64;
-  const cx = 32;
-  const cy = 32;
+  const ring = active ? WARM : COOL;
+  const glow = active ? WARM_GLOW : COOL_GLOW;
 
   return (
     <div
       aria-hidden="true"
       style={{
         position: "fixed",
-        left: pos.x - size / 2,
-        top: pos.y - size / 2,
-        width: size,
-        height: size,
+        left: pos.x - 20,
+        top: pos.y - 20,
+        width: 56,
+        height: 56,
         pointerEvents: "none",
         zIndex: 99999,
         overflow: "visible",
       }}
     >
-      {/* Glow halo */}
       <svg
-        width={size}
-        height={size}
-        viewBox={`0 0 ${size} ${size}`}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          filter: "blur(7px)",
-          overflow: "visible",
-        }}
+        width={56}
+        height={56}
+        viewBox="0 0 56 56"
+        style={{ overflow: "visible" }}
       >
-        <circle cx={cx} cy={cy} r={21} stroke={TEAL_GLOW} strokeWidth={4} fill="none" />
-      </svg>
-
-      {/* Outer dashed ring — rotates */}
-      <svg
-        width={size}
-        height={size}
-        viewBox={`0 0 ${size} ${size}`}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          animation: "magnify-rotate 3.5s linear infinite",
-          transformOrigin: "center",
-          overflow: "visible",
-        }}
-      >
+        {/* soft glow halo behind lens frame */}
         <circle
-          cx={cx}
-          cy={cy}
-          r={28}
-          stroke={TEAL}
-          strokeWidth={1.4}
-          strokeDasharray="5 3.5"
+          cx={20} cy={20} r={17}
           fill="none"
-          opacity={0.82}
+          style={{ stroke: glow, strokeWidth: 8, filter: "blur(5px)", transition: TRANSITION }}
         />
-        {[45, 135, 225, 315].map((deg) => {
-          const rad = (deg * Math.PI) / 180;
-          const x1 = cx + Math.cos(rad) * 23;
-          const y1 = cy + Math.sin(rad) * 23;
-          const x2 = cx + Math.cos(rad) * 30;
-          const y2 = cy + Math.sin(rad) * 30;
-          return (
-            <line
-              key={deg}
-              x1={x1} y1={y1} x2={x2} y2={y2}
-              stroke={TEAL}
-              strokeWidth={2.2}
-              strokeLinecap="round"
-              opacity={0.95}
-            />
-          );
-        })}
-      </svg>
 
-      {/* Static inner layers */}
-      <svg
-        width={size}
-        height={size}
-        viewBox={`0 0 ${size} ${size}`}
-        style={{ position: "absolute", top: 0, left: 0, overflow: "visible" }}
-      >
-        {/* Mid ring */}
-        <circle cx={cx} cy={cy} r={19} stroke={TEAL} strokeWidth={1} fill="none" opacity={0.55} />
-        {/* Inner ring */}
-        <circle cx={cx} cy={cy} r={11} stroke={TEAL_DIM} strokeWidth={0.9} fill="none" opacity={0.85} />
-        {/* Cross-hair N */}
-        <line x1={cx} y1={cy - 30} x2={cx} y2={cy - 21} stroke={TEAL} strokeWidth={1.3} strokeLinecap="round" opacity={0.9} />
-        {/* Cross-hair S */}
-        <line x1={cx} y1={cy + 21} x2={cx} y2={cy + 30} stroke={TEAL} strokeWidth={1.3} strokeLinecap="round" opacity={0.9} />
-        {/* Cross-hair W */}
-        <line x1={cx - 30} y1={cy} x2={cx - 21} y2={cy} stroke={TEAL} strokeWidth={1.3} strokeLinecap="round" opacity={0.9} />
-        {/* Cross-hair E */}
-        <line x1={cx + 21} y1={cy} x2={cx + 30} y2={cy} stroke={TEAL} strokeWidth={1.3} strokeLinecap="round" opacity={0.9} />
-        {/* Tiny data tick marks between mid and inner ring */}
-        {[0, 60, 120, 180, 240, 300].map((deg) => {
-          const rad = (deg * Math.PI) / 180;
-          const x1 = cx + Math.cos(rad) * 13;
-          const y1 = cy + Math.sin(rad) * 13;
-          const x2 = cx + Math.cos(rad) * 16;
-          const y2 = cy + Math.sin(rad) * 16;
-          return (
-            <line
-              key={deg}
-              x1={x1} y1={y1} x2={x2} y2={y2}
-              stroke={TEAL}
-              strokeWidth={0.9}
-              strokeLinecap="round"
-              opacity={0.6}
-            />
-          );
-        })}
-        {/* Centre dot */}
-        <circle cx={cx} cy={cy} r={2.2} fill={TEAL} opacity={0.95} />
-        {/* Centre ring */}
-        <circle cx={cx} cy={cy} r={4.5} stroke={TEAL} strokeWidth={0.7} fill="none" opacity={0.45} />
+        {/* lens frame */}
+        <circle
+          cx={20} cy={20} r={17}
+          fill="none"
+          style={{ stroke: ring, strokeWidth: 1.6, transition: TRANSITION }}
+        />
+
+        {/* inner glowing ring */}
+        <circle
+          cx={20} cy={20} r={11}
+          fill="none"
+          style={{ stroke: glow, strokeWidth: 2.5, filter: "blur(2px)", transition: TRANSITION }}
+        />
+        <circle
+          cx={20} cy={20} r={11}
+          fill="none"
+          style={{ stroke: ring, strokeWidth: 0.9, opacity: 0.7, transition: TRANSITION }}
+        />
+
+        {/* handle */}
+        <line
+          x1={33} y1={33} x2={50} y2={50}
+          strokeLinecap="round"
+          style={{ stroke: ring, strokeWidth: 2.8, transition: TRANSITION }}
+        />
       </svg>
     </div>
   );

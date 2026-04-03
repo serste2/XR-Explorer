@@ -103,7 +103,7 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
   return (
     <div
       className="relative flex items-center justify-center"
-      style={{ width: 400, height: 340, cursor: hovered ? "none" : "pointer" }}
+      style={{ width: 400, height: 340 }}
       onMouseEnter={() => { setHovered(true);  onHoverChange?.(true);  }}
       onMouseLeave={() => { setHovered(false); onHoverChange?.(false); }}
       data-testid={`cluster-${clusterId}`}
