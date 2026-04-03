@@ -162,11 +162,8 @@ export default function Home() {
     <div
       className="relative min-h-screen overflow-hidden"
       style={{
-        background: BG,
-        backgroundImage: `
-          linear-gradient(to bottom, hsl(38 20% 94% / 0.86) 0%, hsl(38 20% 94% / 0.80) 60%, hsl(38 20% 94% / 0.90) 100%),
-          url(${deskBg})
-        `,
+        background: "hsl(30 15% 12%)",
+        backgroundImage: `url(${deskBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center top",
         backgroundRepeat: "no-repeat",

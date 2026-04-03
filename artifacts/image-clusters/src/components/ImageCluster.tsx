@@ -109,8 +109,8 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
             style={{
               zIndex: hovered ? total - i + 1 : base.zIndex,
               boxShadow: hovered
-                ? "0 18px 52px rgba(0,0,0,0.24), 0 4px 16px rgba(0,0,0,0.13)"
-                : "0 4px 18px rgba(0,0,0,0.16), 0 1px 5px rgba(0,0,0,0.09)",
+                ? "5px 14px 38px rgba(0,0,0,0.52), 3px 5px 10px rgba(0,0,0,0.30)"
+                : "4px 8px 20px rgba(0,0,0,0.42), 2px 3px 6px rgba(0,0,0,0.24)",
             }}
             animate={
               hovered

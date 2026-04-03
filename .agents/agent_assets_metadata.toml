@@ -66,3 +66,9 @@ id = "2DWmPiDfEcYCAN9JvCRGA"
 uri = "file://artifacts/image-clusters/src/assets/desk-bg.png"
 type = "image"
 title = "ccij newsroom desk background"
+
+[[generated]]
+id = "Muf_gqoSCh1zGFoRtz5-D"
+uri = "file://attached_assets/desk-bg.png"
+type = "image"
+title = "film noir colorized newsroom desk lamp background"
