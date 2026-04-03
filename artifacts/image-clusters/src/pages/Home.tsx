@@ -54,7 +54,7 @@ const clusters = [
   // ── row 1 ──────────────────────────────────────────
   {
     id: "cluster-1",
-    title: "An Encroaching Desert",
+    title: "An Encroaching Desert Intensifies Nigeria's Farmer-Herder Crisis",
     images: [
       { src: img01, alt: "Voxels immersive room 1" },
       { src: img02, alt: "Voxels immersive room 2" },
@@ -62,14 +62,14 @@ const clusters = [
   },
   {
     id: "cluster-8",
-    title: "Blind Eye",
+    title: "What the World Can Learn from Africa's Cradle of Water Reclamation",
     images: [
       { src: newF, alt: "Blind Eye exhibition" },
     ],
   },
   {
     id: "cluster-4",
-    title: "The Data Vault Canyon",
+    title: "Rivers of Sewage",
     images: [
       { src: img07, alt: "Data Vault Canyon 1" },
       { src: img08, alt: "Data Vault Canyon 2" },
@@ -81,14 +81,14 @@ const clusters = [
   // ── row 2 ──────────────────────────────────────────
   {
     id: "cluster-9",
-    title: "CCIJ Voxels Wearables",
+    title: "Blind Eye",
     images: [
       { src: newG, alt: "CCIJ Voxels Wearables" },
     ],
   },
   {
     id: "cluster-12",
-    title: "Data Viz Happenings",
+    title: "Dreadlocks and Discrimination",
     images: [
       { src: b1, alt: "Data Viz Happenings 1" },
       { src: b2, alt: "Data Viz Happenings 2" },
@@ -106,7 +106,7 @@ const clusters = [
   // ── row 3 ──────────────────────────────────────────
   {
     id: "cluster-5",
-    title: "Democracy Deferred · Shield Your Vote",
+    title: "Shield Your Vote",
     images: [
       { src: img13, alt: "Democracy Deferred 1" },
       { src: img14, alt: "Democracy Deferred 2" },
@@ -119,14 +119,14 @@ const clusters = [
   },
   {
     id: "cluster-10",
-    title: "The Windhoek Exhibition",
+    title: "Immersive Data Room",
     images: [
       { src: newH, alt: "Windhoek Direct Potable Reuse Plant" },
     ],
   },
   {
     id: "cluster-3",
-    title: "R.O.S. · Rivers of Sewage",
+    title: "Professional Learning Sessions",
     images: [
       { src: img05, alt: "R.O.S. 1" },
       { src: img06, alt: "R.O.S. 2" },
@@ -135,7 +135,7 @@ const clusters = [
   // ── row 4 ──────────────────────────────────────────
   {
     id: "cluster-13",
-    title: "The CCIJ in Web3",
+    title: "The CCIJ Hub",
     images: [
       { src: b4, alt: "CCIJ in Web3 — Slideshow Photography Exhibition" },
       { src: b6, alt: "CCIJ in Web3 — Data Visualization Lab" },
@@ -143,7 +143,7 @@ const clusters = [
   },
   {
     id: "cluster-6",
-    title: "Glowing Paths",
+    title: "The Data Vault Canyon",
     images: [
       { src: newA, alt: "Glowing Paths 1" },
       { src: newB, alt: "Glowing Paths 2" },
@@ -152,7 +152,7 @@ const clusters = [
   },
   {
     id: "cluster-11",
-    title: "Data Puddles · PuddlePlacer",
+    title: "'Not the Kind of Life a Human Being Should Live'",
     images: [
       { src: newI, alt: "Data Puddles WebXR" },
     ],
@@ -160,7 +160,7 @@ const clusters = [
   // ── row 5 ──────────────────────────────────────────
   {
     id: "cluster-7",
-    title: "Not the Kind of Life",
+    title: "Forest Is Life",
     images: [
       { src: newD, alt: "Not the Kind of Life 1" },
       { src: newE, alt: "Not the Kind of Life 2" },
@@ -208,12 +208,12 @@ export default function Home() {
           zIndex: 0,
           backgroundImage: `url(${deskBg})`,
           backgroundSize: "cover",
-          backgroundPosition: "center top",
+          backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "local",
           filter: "blur(3px)",
-          transform: "scale(1.04)",
-          transformOrigin: "top center",
+          transform: "rotate(90deg) scale(1.65)",
+          transformOrigin: "center center",
         }}
       />
       <header
