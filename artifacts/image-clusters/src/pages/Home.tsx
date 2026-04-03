@@ -204,37 +204,46 @@ export default function Home() {
 
       <main className="relative min-h-screen flex flex-col items-center justify-center px-8 pt-24 pb-20">
 
-        <div className="text-center mb-4 z-10 pointer-events-none select-none">
-          <h1
-            className="leading-none"
-            style={{
-              fontFamily: "'DM Serif Display', serif",
-              color: TEXT_DARK,
-              fontWeight: 400,
-              fontSize: "clamp(4rem, 12vw, 9rem)",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            XR Explorer
-          </h1>
-        </div>
-
         <div
-          className="text-center mb-16 z-10 pointer-events-none select-none max-w-2xl mx-auto"
-          style={{ borderTop: `1px solid ${BORDER}`, paddingTop: "1.25rem", marginTop: "1rem" }}
+          className="text-center z-10 pointer-events-none select-none px-10 py-8"
+          style={{
+            backgroundColor: "hsl(38 20% 94% / 0.75)",
+            backdropFilter: "blur(3px)",
+            WebkitBackdropFilter: "blur(3px)",
+          }}
         >
-          <p
-            className="text-sm leading-relaxed"
-            style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+          <div className="mb-4">
+            <h1
+              className="leading-none"
+              style={{
+                fontFamily: "'DM Serif Display', serif",
+                color: TEXT_DARK,
+                fontWeight: 400,
+                fontSize: "clamp(4rem, 12vw, 9rem)",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              XR Explorer
+            </h1>
+          </div>
+
+          <div
+            className="mb-0 max-w-2xl mx-auto"
+            style={{ borderTop: `1px solid ${BORDER}`, paddingTop: "1.25rem", marginTop: "1rem" }}
           >
-            <span style={{ color: ACCENT }}>2D or 3D?</span>
-            {" "}Click on the image clusters and explore — some are portals,
-            some contain selected media from past CCIJ events in XR.{" "}
-            <span style={{ color: ACCENT }}>Have fun!</span>
-          </p>
+            <p
+              className="text-sm leading-relaxed"
+              style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+            >
+              <span style={{ color: ACCENT }}>2D or 3D?</span>
+              {" "}Click on the image clusters and explore — some are portals,
+              some contain selected media from past CCIJ events in XR.{" "}
+              <span style={{ color: ACCENT }}>Have fun!</span>
+            </p>
+          </div>
         </div>
 
-        <div className="relative w-full max-w-7xl">
+        <div className="relative w-full max-w-7xl mt-16">
           <div className="flex flex-wrap justify-center gap-4 md:gap-2 items-start">
             {clusters.map((cluster, idx) => (
               <div
