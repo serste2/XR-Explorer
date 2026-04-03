@@ -11,6 +11,7 @@ interface ImageClusterProps {
   clusterId: string;
   onHoverChange?: (hovered: boolean) => void;
   onPlay?: (delaysMs: number[]) => void;
+  scatterBias?: number;
 }
 
 function hashId(str: string): number {
@@ -25,6 +26,14 @@ function hashId(str: string): number {
 function rand(seed: number): number {
   const x = Math.sin(seed + 1) * 73856093;
   return x - Math.floor(x);
+}
+
+type ScatterPos = { x: number; y: number; rotate: number; scale: number; delay?: number };
+
+function applyBiasToScatter(positions: ScatterPos[], biasAngle: number, strength = 55): ScatterPos[] {
+  const bx = Math.cos(biasAngle) * strength;
+  const by = Math.sin(biasAngle) * strength;
+  return positions.map(s => ({ ...s, x: s.x + bx, y: s.y + by }));
 }
 
 function buildPositions(total: number, clusterSeed: number) {
@@ -43,7 +52,7 @@ function buildPositions(total: number, clusterSeed: number) {
     };
   });
 
-  const scatterPositions = Array.from({ length: total }, (_, i) => {
+  const scatterPositions: ScatterPos[] = Array.from({ length: total }, (_, i) => {
     if (total === 1) {
       const tx = (rand(clusterSeed + 1) - 0.5) * 28;
       const ty = (rand(clusterSeed + 2) - 0.5) * 18 - 10;
@@ -82,15 +91,20 @@ function buildPositions(total: number, clusterSeed: number) {
   return { basePositions, scatterPositions };
 }
 
-export function ImageCluster({ images, clusterId, onHoverChange, onPlay }: ImageClusterProps) {
+export function ImageCluster({ images, clusterId, onHoverChange, onPlay, scatterBias }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
   const total = images.length;
 
   const clusterSeed = useMemo(() => hashId(clusterId), [clusterId]);
 
-  const { basePositions, scatterPositions } = useMemo(
+  const { basePositions, scatterPositions: rawScatter } = useMemo(
     () => buildPositions(total, clusterSeed),
     [total, clusterSeed]
+  );
+
+  const scatterPositions = useMemo(
+    () => (scatterBias != null ? applyBiasToScatter(rawScatter, scatterBias) : rawScatter),
+    [rawScatter, scatterBias]
   );
 
   const spring = useMemo(() => ({

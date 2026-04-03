@@ -55,7 +55,7 @@ const BG_SHARED = {
 };
 
 const clusters = [
-  // ── row 1 ──────────────────────────────────────────
+  // ── upper desk ────────────────────────────────────────────────
   {
     id: "cluster-1",
     title: "An Encroaching Desert Intensifies Nigeria's Farmer-Herder Crisis",
@@ -82,7 +82,7 @@ const clusters = [
       { src: ccijNew, alt: "Data Vault Canyon 5" },
     ],
   },
-  // ── row 2 ──────────────────────────────────────────
+  // ── middle desk ───────────────────────────────────────────────
   {
     id: "cluster-9",
     title: "Blind Eye",
@@ -107,7 +107,7 @@ const clusters = [
       { src: img04, alt: "Ship at Sea 2" },
     ],
   },
-  // ── row 3 ──────────────────────────────────────────
+  // ── lower-middle desk ─────────────────────────────────────────
   {
     id: "cluster-5",
     title: "Shield Your Vote",
@@ -134,7 +134,7 @@ const clusters = [
       { src: img06, alt: "R.O.S. 2" },
     ],
   },
-  // ── row 4 ──────────────────────────────────────────
+  // ── lower desk ────────────────────────────────────────────────
   {
     id: "cluster-13",
     title: "The CCIJ Hub",
@@ -159,7 +159,7 @@ const clusters = [
       { src: newI, alt: "Data Puddles WebXR" },
     ],
   },
-  // ── row 5 ──────────────────────────────────────────
+  // ── bottom desk ───────────────────────────────────────────────
   {
     id: "cluster-7",
     title: "Forest Is Life",
@@ -177,27 +177,87 @@ const clusters = [
   },
 ];
 
-const SCATTER: { left: string; top: number; rotate: number; labelTop: number }[] = [
-  // row 1 — next row min top 340
-  { left: "2%",  top: 10,   rotate: -1.4, labelTop: 202 },
-  { left: "35%", top: 50,   rotate:  0.7, labelTop: 196 },
-  { left: "65%", top: 0,    rotate: -0.5, labelTop: 220 },
-  // row 2 — next row min top 720
-  { left: "10%", top: 390,  rotate:  1.3, labelTop: 196 },
-  { left: "44%", top: 340,  rotate: -0.9, labelTop: 208 },
-  { left: "68%", top: 410,  rotate:  1.7, labelTop: 202 },
-  // row 3 — next row min top 1080
-  { left: "1%",  top: 770,  rotate: -0.4, labelTop: 229 },
-  { left: "32%", top: 720,  rotate:  1.1, labelTop: 196 },
-  { left: "63%", top: 750,  rotate: -1.6, labelTop: 202 },
-  // row 4 — next row min top 1460
-  { left: "13%", top: 1120, rotate:  0.6, labelTop: 202 },
-  { left: "45%", top: 1080, rotate: -1.3, labelTop: 208 },
-  { left: "65%", top: 1140, rotate:  0.8, labelTop: 196 },
-  // row 5 — last row
-  { left: "18%", top: 1480, rotate: -0.7, labelTop: 202 },
-  { left: "52%", top: 1460, rotate:  1.5, labelTop: 196 },
+// ── organic scatter positions ──────────────────────────────────────────────
+// labelOffsetY: px from cluster top where the paper label badge sits,
+//               overlapping the TOP portion of the first image.
+const SCATTER: { left: string; top: number; rotate: number; labelOffsetY: number }[] = [
+  // ── upper desk — lamp sits top-left, clusters start right of it ───────────
+  // 0: Desert (2 imgs) — just right of lamp
+  { left: "22%", top:  30, rotate: -3.2, labelOffsetY: 68 },
+  // 1: Water (1 img) — center-right, near top, slight overlap with 0 right edge
+  { left: "50%", top:   0, rotate:  2.1, labelOffsetY: 75 },
+  // 2: Sewage (5 imgs, LARGE) — far right, big pile, top
+  { left: "62%", top:  25, rotate: -1.0, labelOffsetY: 65 },
+
+  // ── middle desk — coffee spill zone, more organic stacking ────────────────
+  // 3: Blind Eye (1 img) — left side, drops below lamp, overlaps 0 bottom-left
+  { left:  "5%", top: 295, rotate:  4.5, labelOffsetY: 82 },
+  // 4: Dreadlocks (3 imgs) — center, overlaps 0 right edge and 1 left edge
+  { left: "30%", top: 265, rotate: -2.8, labelOffsetY: 70 },
+  // 5: Ship (2 imgs) — right of center, overlaps 2 bottom
+  { left: "63%", top: 340, rotate:  3.4, labelOffsetY: 74 },
+
+  // ── lower-middle desk ─────────────────────────────────────────────────────
+  // 6: Shield Vote (5 imgs, LARGE) — left-center, large sprawling pile
+  { left: "13%", top: 590, rotate:  1.8, labelOffsetY: 65 },
+  // 7: Immersive (1 img) — center, overlaps 4 bottom-right / 5 left
+  { left: "46%", top: 550, rotate: -4.8, labelOffsetY: 85 },
+  // 8: Professional (2 imgs) — right, slight overlap with 5 bottom
+  { left: "67%", top: 605, rotate:  1.2, labelOffsetY: 72 },
+
+  // ── lower desk ────────────────────────────────────────────────────────────
+  // 9: CCIJ Hub (2 imgs) — left, overlaps 6 bottom-left
+  { left:  "3%", top: 878, rotate: -2.0, labelOffsetY: 75 },
+  // 10: Data Vault (3 imgs) — center-right, overlaps 7 bottom / 8 bottom
+  { left: "39%", top: 840, rotate:  2.6, labelOffsetY: 70 },
+  // 11: Not Kind (1 img) — far right, overlaps 8 bottom-right
+  { left: "68%", top: 905, rotate: -3.5, labelOffsetY: 80 },
+
+  // ── bottom desk ───────────────────────────────────────────────────────────
+  // 12: Forest (2 imgs) — center-left, overlaps 9 bottom / 10 left
+  { left: "20%", top: 1155, rotate:  1.5, labelOffsetY: 72 },
+  // 13: Choose & Wear (1 img) — center, overlaps 10 bottom
+  { left: "52%", top: 1140, rotate: -2.2, labelOffsetY: 80 },
 ];
+
+// ── scatter bias: each cluster fans away from its nearest large neighbour ──
+// Computed at module level using a 1440px reference width.
+const REF_W = 1440;
+const CLUSTER_W = 400;
+const CLUSTER_H = 340;
+const LARGE_THRESHOLD = 3; // clusters with >= this many images count as "large"
+
+const clusterCenters = clusters.map((cluster, idx) => {
+  const pos = SCATTER[idx];
+  const leftPx = (parseFloat(pos.left) / 100) * REF_W;
+  return {
+    x: leftPx + CLUSTER_W / 2,
+    y: pos.top + CLUSTER_H / 2,
+    numImages: cluster.images.length,
+  };
+});
+
+const scatterBiasAngles: (number | undefined)[] = clusters.map((_, idx) => {
+  const my = clusterCenters[idx];
+  let nearestDist = Infinity;
+  let nearestCenter: { x: number; y: number } | null = null;
+
+  for (let j = 0; j < clusters.length; j++) {
+    if (j === idx) continue;
+    if (clusterCenters[j].numImages < LARGE_THRESHOLD) continue;
+    const dx = clusterCenters[j].x - my.x;
+    const dy = clusterCenters[j].y - my.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < nearestDist) {
+      nearestDist = dist;
+      nearestCenter = { x: clusterCenters[j].x, y: clusterCenters[j].y };
+    }
+  }
+
+  if (!nearestCenter) return undefined;
+  // Angle pointing AWAY from the nearest large cluster
+  return Math.atan2(my.y - nearestCenter.y, my.x - nearestCenter.x);
+});
 
 export default function Home() {
   const [hoveredCluster, setHoveredCluster] = useState<string | null>(null);
@@ -318,11 +378,11 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative w-full mt-8" style={{ height: 2050 }}>
+        <div className="relative w-full mt-8" style={{ height: 1640 }}>
 
           {/* ── layer 1: cluster images ── */}
           {clusters.map((cluster, idx) => {
-            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
+            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
             return (
               <div
@@ -342,14 +402,16 @@ export default function Home() {
                   clusterId={cluster.id}
                   onHoverChange={(h) => setHoveredCluster(h ? cluster.id : null)}
                   onPlay={playPaper}
+                  scatterBias={scatterBiasAngles[idx]}
                 />
               </div>
             );
           })}
 
-          {/* ── layer 2: paper label badges ── */}
+          {/* ── layer 2: paper label badges — pinned to TOP of first image ── */}
           {clusters.map((cluster, idx) => {
-            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelTop: 300 };
+            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
+            const isHovered = hoveredCluster === cluster.id;
             return (
               <div
                 key={`label-${cluster.id}`}
@@ -358,17 +420,18 @@ export default function Home() {
                   left: pos.left,
                   top: pos.top,
                   width: 400,
-                  paddingTop: pos.labelTop,
+                  paddingTop: pos.labelOffsetY,
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "200px 170px",
-                  zIndex: hoveredCluster === cluster.id ? 1000 : 100,
+                  // always above images (200+) so labels are never buried
+                  zIndex: isHovered ? 1000 : 500,
                 }}
               >
                 <PaperLabel
                   idx={idx}
                   title={cluster.title}
                   clusterId={cluster.id}
-                  hovered={hoveredCluster === cluster.id}
+                  hovered={isHovered}
                   numImages={cluster.images.length}
                 />
               </div>
