@@ -200,15 +200,17 @@ export default function Home() {
       <div
         aria-hidden="true"
         style={{
-          position: "fixed",
+          position: "absolute",
           inset: 0,
           zIndex: 0,
           backgroundImage: `url(${deskBg})`,
           backgroundSize: "cover",
           backgroundPosition: "center top",
           backgroundRepeat: "no-repeat",
+          backgroundAttachment: "local",
           filter: "blur(3px)",
           transform: "scale(1.04)",
+          transformOrigin: "top center",
         }}
       />
       <header
