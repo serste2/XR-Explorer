@@ -59,48 +59,87 @@ function tornPolygon(seed: number, edge: "top" | "bottom" | "both"): string {
   return `polygon(${pts.join(", ")})`;
 }
 
-const PAPERS = [
+interface PaperStyle {
+  bg: string;
+  accent: string | null;
+  numColor: string;
+  text: string;
+  edge: "none" | "top" | "bottom" | "both";
+  strip: boolean;
+  leftBorder?: string;
+  ruled?: boolean;
+}
+
+const PAPERS: PaperStyle[] = [
+  // 0 · An Encroaching Desert — Sahel field notebook, sandy tan, torn top
   {
-    bg: "hsl(47 76% 87%)",
-    accent: "hsl(40 55% 72%)",
-    text: "hsl(35 35% 22%)",
-    edge: "none" as const,
-    strip: true,
+    bg: "hsl(36 48% 84%)", accent: "hsl(30 42% 60%)", numColor: "hsl(22 65% 38%)",
+    text: "hsl(25 38% 22%)", edge: "top", strip: false, leftBorder: "hsl(30 42% 55%)",
   },
+  // 1 · Water Reclamation — waterproof aqua notepad, damp sheen
   {
-    bg: "hsl(0 0% 97%)",
-    accent: null,
-    text: "hsl(220 15% 18%)",
-    edge: "top" as const,
-    strip: false,
+    bg: "hsl(192 38% 88%)", accent: "hsl(192 34% 68%)", numColor: "hsl(192 55% 28%)",
+    text: "hsl(200 38% 18%)", edge: "none", strip: true,
   },
+  // 2 · Rivers of Sewage — recycled grey-olive plant paper, torn both edges
   {
-    bg: "hsl(200 38% 88%)",
-    accent: "hsl(200 30% 74%)",
-    text: "hsl(210 35% 18%)",
-    edge: "none" as const,
-    strip: true,
+    bg: "hsl(155 12% 78%)", accent: "hsl(155 12% 60%)", numColor: "hsl(155 30% 28%)",
+    text: "hsl(160 18% 22%)", edge: "both", strip: false,
   },
+  // 3 · Blind Eye — pristine white memo, corporate grey rule on left
   {
-    bg: "hsl(38 22% 94%)",
-    accent: null,
-    text: "hsl(30 28% 18%)",
-    edge: "bottom" as const,
-    strip: false,
+    bg: "hsl(0 0% 97%)", accent: null, numColor: "hsl(220 18% 12%)",
+    text: "hsl(220 15% 18%)", edge: "none", strip: false, leftBorder: "hsl(220 10% 72%)", ruled: true,
   },
+  // 4 · Dreadlocks & Discrimination — warm marigold sticky note
   {
-    bg: "hsl(118 20% 88%)",
-    accent: "hsl(120 20% 74%)",
-    text: "hsl(130 28% 16%)",
-    edge: "none" as const,
-    strip: true,
+    bg: "hsl(44 82% 87%)", accent: "hsl(44 72% 64%)", numColor: "hsl(30 62% 32%)",
+    text: "hsl(30 42% 18%)", edge: "none", strip: true,
   },
+  // 5 · Ship at Sea — salt-weathered nautical log, blue-grey, torn bottom
   {
-    bg: "hsl(44 18% 95%)",
-    accent: null,
-    text: "hsl(220 15% 18%)",
-    edge: "both" as const,
-    strip: false,
+    bg: "hsl(215 32% 82%)", accent: "hsl(215 38% 60%)", numColor: "hsl(215 52% 28%)",
+    text: "hsl(218 38% 16%)", edge: "bottom", strip: false, leftBorder: "hsl(215 38% 55%)",
+  },
+  // 6 · Shield Your Vote — civic ballot, official cream with red rule bar
+  {
+    bg: "hsl(42 16% 94%)", accent: "hsl(4 72% 46%)", numColor: "hsl(4 78% 44%)",
+    text: "hsl(220 18% 14%)", edge: "none", strip: true, ruled: true,
+  },
+  // 7 · Immersive Data Room — graph-paper annotation sheet, technical blue
+  {
+    bg: "hsl(218 26% 89%)", accent: "hsl(218 26% 68%)", numColor: "hsl(218 48% 32%)",
+    text: "hsl(220 25% 18%)", edge: "top", strip: false, leftBorder: "hsl(218 30% 62%)", ruled: true,
+  },
+  // 8 · Professional Learning Sessions — academic pale blue, ruled, punched margin
+  {
+    bg: "hsl(208 32% 91%)", accent: "hsl(208 28% 72%)", numColor: "hsl(208 45% 30%)",
+    text: "hsl(210 28% 18%)", edge: "none", strip: true, leftBorder: "hsl(4 60% 68%)",
+  },
+  // 9 · The CCIJ Hub — post-it orange, bulletin board energy
+  {
+    bg: "hsl(36 85% 88%)", accent: "hsl(36 75% 64%)", numColor: "hsl(28 58% 34%)",
+    text: "hsl(30 48% 18%)", edge: "none", strip: true,
+  },
+  // 10 · The Data Vault Canyon — rugged dark-kraft field notebook, torn both
+  {
+    bg: "hsl(28 38% 74%)", accent: "hsl(28 32% 56%)", numColor: "hsl(22 52% 26%)",
+    text: "hsl(25 38% 16%)", edge: "both", strip: false, leftBorder: "hsl(28 32% 48%)",
+  },
+  // 11 · 'Not the Kind of Life…' — pale lavender diary, intimate, torn top
+  {
+    bg: "hsl(275 18% 88%)", accent: "hsl(275 16% 68%)", numColor: "hsl(278 30% 36%)",
+    text: "hsl(280 22% 18%)", edge: "top", strip: false, leftBorder: "hsl(275 18% 62%)",
+  },
+  // 12 · Forest Is Life — deep-green recycled field paper
+  {
+    bg: "hsl(118 18% 84%)", accent: "hsl(118 20% 64%)", numColor: "hsl(128 30% 26%)",
+    text: "hsl(130 26% 16%)", edge: "none", strip: true,
+  },
+  // 13 · Choose & Wear — rose-pink exhibition tag, torn bottom
+  {
+    bg: "hsl(328 20% 90%)", accent: "hsl(328 20% 68%)", numColor: "hsl(322 32% 36%)",
+    text: "hsl(320 20% 18%)", edge: "bottom", strip: false,
   },
 ];
 
@@ -115,7 +154,7 @@ interface PaperLabelProps {
 export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperLabelProps) {
   const seed = useMemo(() => hashId(clusterId), [clusterId]);
 
-  const paper = PAPERS[seed % PAPERS.length];
+  const paper = PAPERS[idx % PAPERS.length];
   const hasClip = paper.edge !== "none";
 
   const clipPath = useMemo(
@@ -136,7 +175,16 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
     rgba(0,0,0,${(0.02 + rand(seed * 29) * 0.05).toFixed(3)}) 100%
   )`;
 
-  // light from top-center-left → sharp contact + blurred mid + long rightward tail
+  const ruledGrad = paper.ruled
+    ? `repeating-linear-gradient(
+        transparent,
+        transparent 17px,
+        rgba(0,0,0,0.07) 18px
+      )`
+    : null;
+
+  const bgImage = [crumpleGrad, ruledGrad].filter(Boolean).join(", ");
+
   const hardShadow = hasClip
     ? "drop-shadow(8px 4px 0px rgba(0,0,0,0.58)) drop-shadow(16px 9px 14px rgba(0,0,0,0.28)) drop-shadow(26px 15px 24px rgba(0,0,0,0.12))"
     : undefined;
@@ -150,6 +198,8 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
   const padBot = hasClip
     ? paper.edge === "bottom" || paper.edge === "both" ? 20 : 12
     : 12;
+
+  const padLeft = paper.leftBorder ? 20 : 16;
 
   return (
     <motion.div
@@ -168,31 +218,40 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
         maxWidth: 280,
         margin: "0 auto",
         position: "relative",
+        overflow: "hidden",
         clipPath,
         filter: hardShadow,
         boxShadow,
         backgroundColor: paper.bg,
-        backgroundImage: crumpleGrad,
+        backgroundImage: bgImage,
         paddingTop: padTop,
         paddingBottom: padBot,
-        paddingLeft: 16,
+        paddingLeft: padLeft,
         paddingRight: 16,
       }}
     >
+      {/* top accent strip */}
       {paper.strip && paper.accent && (
         <div
           style={{
             position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
+            top: 0, left: 0, right: 0,
             height: 9,
             backgroundColor: paper.accent,
-            backgroundImage: `linear-gradient(
-              to bottom,
-              rgba(0,0,0,0.08) 0%,
-              rgba(0,0,0,0.0) 100%
-            )`,
+            backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.0) 100%)`,
+          }}
+        />
+      )}
+
+      {/* left border stripe */}
+      {paper.leftBorder && (
+        <div
+          style={{
+            position: "absolute",
+            top: 0, bottom: 0, left: 0,
+            width: 5,
+            backgroundColor: paper.leftBorder,
+            opacity: 0.7,
           }}
         />
       )}
@@ -200,7 +259,7 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
       <div
         style={{
           fontFamily: "'DM Serif Display', serif",
-          color: "hsl(4 78% 44%)",
+          color: paper.numColor,
           fontSize: "1.75rem",
           fontWeight: 400,
           lineHeight: 1,
