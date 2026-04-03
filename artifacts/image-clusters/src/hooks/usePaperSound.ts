@@ -16,23 +16,23 @@ export function usePaperSound() {
     return ctx;
   }
 
-  // dur: total swipe duration in seconds — scales with cluster size
+  // Each swipe: white-noise filtered to sound like paper sliding over paper.
+  // dur controls total length; the gain fades to near-zero by t0+dur so the
+  // next swipe starts into silence.
   function playSwipe(
     delayMs: number,
     pitchFactor: number,
     volume: number,
-    dur: number,
+    dur: number,      // seconds — fade to zero by this time
     addBass: boolean,
   ) {
     const ctx = getCtx();
     const t0 = ctx.currentTime + Math.max(0, delayMs) / 1000;
 
-    const bufLen = Math.ceil(ctx.sampleRate * (dur + 0.04));
+    const bufLen = Math.ceil(ctx.sampleRate * (dur + 0.05));
     const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < bufLen; i++) {
-      data[i] = rand01() * 2 - 1;
-    }
+    for (let i = 0; i < bufLen; i++) data[i] = rand01() * 2 - 1;
 
     const src = ctx.createBufferSource();
     src.buffer = buf;
@@ -52,11 +52,11 @@ export function usePaperSound() {
     lp.frequency.value = 4000 * pitchFactor;
     lp.Q.value = 0.5;
 
-    // attack 24 ms → hold to 15 % of dur → decay to end
-    const holdEnd = t0 + Math.max(0.048, dur * 0.15);
+    // Quick attack → hold to 15 % of dur → long exponential fade to silence
+    const holdEnd = t0 + Math.max(0.028, dur * 0.15);
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t0);
-    gain.gain.linearRampToValueAtTime(volume * 0.38, t0 + 0.024);
+    gain.gain.linearRampToValueAtTime(volume * 0.38, t0 + 0.020);
     gain.gain.setValueAtTime(volume * 0.38, holdEnd);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
@@ -67,53 +67,73 @@ export function usePaperSound() {
     gain.connect(ctx.destination);
 
     src.start(t0);
-    src.stop(t0 + dur + 0.025);
+    src.stop(t0 + dur + 0.03);
 
     if (addBass) {
-      const bassLen = Math.ceil(ctx.sampleRate * Math.min(0.28, dur * 0.7));
+      const bassDur = Math.min(dur * 0.65, 0.32);
+      const bassLen = Math.ceil(ctx.sampleRate * bassDur);
       const bassBuf = ctx.createBuffer(1, bassLen, ctx.sampleRate);
-      const bassData = bassBuf.getChannelData(0);
-      for (let j = 0; j < bassLen; j++) {
-        bassData[j] = rand01() * 2 - 1;
-      }
+      const bd = bassBuf.getChannelData(0);
+      for (let j = 0; j < bassLen; j++) bd[j] = rand01() * 2 - 1;
+
       const bassSrc = ctx.createBufferSource();
       bassSrc.buffer = bassBuf;
 
       const bassLp = ctx.createBiquadFilter();
       bassLp.type = "lowpass";
-      bassLp.frequency.value = 300;
+      bassLp.frequency.value = 280;
       bassLp.Q.value = 1.2;
 
       const bassGain = ctx.createGain();
       bassGain.gain.setValueAtTime(0.0001, t0);
-      bassGain.gain.linearRampToValueAtTime(volume * 0.25, t0 + 0.018);
-      bassGain.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(0.28, dur * 0.7));
+      bassGain.gain.linearRampToValueAtTime(volume * 0.22, t0 + 0.016);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, t0 + bassDur);
 
       bassSrc.connect(bassLp);
       bassLp.connect(bassGain);
       bassGain.connect(ctx.destination);
       bassSrc.start(t0);
-      bassSrc.stop(t0 + Math.min(0.30, dur * 0.72));
+      bassSrc.stop(t0 + bassDur + 0.02);
     }
   }
 
-  // delaysMs: exact per-image animation delays sourced from scatter positions.
-  // Each swipe fires at the moment its image starts moving.
-  // Swipe duration scales with total cluster size so bigger spreads sound heavier.
+  // delaysMs: per-image animation delays (used only for count; timing is
+  // recomputed here with exponential spacing so each swipe fades before the next).
   function play(delaysMs: number[]) {
     const count = Math.min(delaysMs.length, 7);
-    const baseVol = (0.28 + (count / 7) * 0.52) * 0.30;
+    if (count === 0) return;
 
-    // duration per swipe: ~180 ms for 1 image → ~480 ms for 7 images
-    const baseDur = 0.14 + (count / 7) * 0.34;
+    // Base gap between swipe starts: grows with cluster size.
+    // 1 image → ~90 ms; 7 images → ~200 ms base gap.
+    const baseGap = (90 + (count / 7) * 110) / 1000; // seconds
+
+    // Exponential growth factor: each gap is 28 % longer than the previous.
+    const K = 1.28;
+
+    // Compute cumulative start delays and per-swipe durations.
+    // gap_i = baseGap * K^i  →  delay_i = baseGap * (K^i - 1) / (K - 1)
+    // dur_i  = gap_i * 0.72  (sound fades to ~zero before next starts)
+    // last sound gets gap_last * 0.88 so it lingers naturally.
+    const startDelays: number[] = [];
+    const durations: number[] = [];
+
+    for (let i = 0; i < count; i++) {
+      const gap = baseGap * Math.pow(K, i);
+      const cumDelay = i === 0 ? 0 : baseGap * (Math.pow(K, i) - 1) / (K - 1);
+      startDelays.push(cumDelay);
+      const isLast = i === count - 1;
+      durations.push(gap * (isLast ? 0.88 : 0.72));
+    }
+
+    const baseVol = (0.28 + (count / 7) * 0.52) * 0.30;
     const addBassIdx = count >= 5 ? count - 1 : -1;
 
     for (let i = 0; i < count; i++) {
-      const delayMs = delaysMs[i];
-      const pitch = 0.82 + rand01() * 0.38;
-      const fadeFactor = Math.pow(0.88, i);
-      const vol = baseVol * (0.72 + rand01() * 0.28) * fadeFactor;
-      const dur = baseDur + rand01() * 0.04;
+      const delayMs = startDelays[i] * 1000;
+      const dur     = durations[i] + rand01() * 0.02;
+      const pitch   = 0.82 + rand01() * 0.38;
+      const fade    = Math.pow(0.86, i);            // each swipe slightly quieter
+      const vol     = baseVol * (0.72 + rand01() * 0.28) * fade;
       playSwipe(delayMs, pitch, vol, dur, i === addBassIdx);
     }
   }
