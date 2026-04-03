@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "3LSpNp9ZUzyp9aUFWGXl4"
+uri = "file://artifacts/image-clusters/src/assets/cluster1-img1.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WtXO-gtx5r17JmsQqntV5"
+uri = "file://artifacts/image-clusters/src/assets/cluster1-img2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ucJt7DiHRWrRa_RgGNxNm"
+uri = "file://artifacts/image-clusters/src/assets/cluster1-img3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "zthD-Bo9FOCcsFWoawV-V"
+uri = "file://artifacts/image-clusters/src/assets/cluster1-img4.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "dEO0JRAo4DCsF9tT03dav"
+uri = "file://artifacts/image-clusters/src/assets/cluster2-img1.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "tYvNbfFAYn_r-QRqqfh5b"
+uri = "file://artifacts/image-clusters/src/assets/cluster2-img2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "n8UVBt8Arq3SaG9PpeHMc"
+uri = "file://artifacts/image-clusters/src/assets/cluster2-img3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "8CDY--iGzEfCuGEsChHqH"
+uri = "file://artifacts/image-clusters/src/assets/cluster2-img4.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ImodimcPUjYZ0TVRDKXxT"
+uri = "file://artifacts/image-clusters/src/assets/cluster3-img1.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "QoSkORhThLuFu3x5totgJ"
+uri = "file://artifacts/image-clusters/src/assets/cluster3-img2.png"
+type = "image"
+title = "generated_image"
