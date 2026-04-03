@@ -257,14 +257,14 @@ export default function Home() {
             className="text-xs tracking-[0.25em] uppercase"
             style={{ color: ACCENT, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
-            bottega di Serste
+            CCIJ
           </span>
           <span style={{ color: BORDER }}>·</span>
           <span
             className="text-xs tracking-[0.2em] uppercase"
             style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
-            CCIJ
+            Veza
           </span>
         </div>
         <nav className="flex items-center gap-6">
@@ -389,7 +389,7 @@ export default function Home() {
           <span
             style={{ color: TEXT_DIM, fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.6rem", letterSpacing: "0.3em" }}
           >
-            XR immersive journalism · bottega di Serste
+            XR immersive journalism · CCIJ · Veza
           </span>
           <div style={{ height: "1px", width: 40, background: BORDER }} />
         </div>
