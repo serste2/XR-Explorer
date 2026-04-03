@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ImageCluster } from "@/components/ImageCluster";
 import deskBg from "@assets/desk-bg.png";
 
@@ -192,6 +193,8 @@ const SCATTER: { left: string; top: number; rotate: number }[] = [
 ];
 
 export default function Home() {
+  const [hoveredCluster, setHoveredCluster] = useState<string | null>(null);
+
   return (
     <div
       className="relative min-h-screen overflow-hidden"
@@ -287,8 +290,11 @@ export default function Home() {
         </div>
 
         <div className="relative w-full mt-8" style={{ height: 2050 }}>
+
+          {/* ── layer 1: cluster images ── z-index elevato solo sull'hovered */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
+            const isHovered = hoveredCluster === cluster.id;
             return (
               <div
                 key={cluster.id}
@@ -296,19 +302,46 @@ export default function Home() {
                 style={{
                   left: pos.left,
                   top: pos.top,
+                  width: 400,
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "center center",
+                  zIndex: isHovered ? 999 : undefined,
                 }}
               >
-                <ImageCluster images={cluster.images} clusterId={cluster.id} />
+                <ImageCluster
+                  images={cluster.images}
+                  clusterId={cluster.id}
+                  onHoverChange={(h) => setHoveredCluster(h ? cluster.id : null)}
+                />
+              </div>
+            );
+          })}
+
+          {/* ── layer 2: label badges ── sempre sopra le immagini a riposo */}
+          {clusters.map((cluster, idx) => {
+            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
+            return (
+              <div
+                key={`label-${cluster.id}`}
+                className="absolute pointer-events-none select-none"
+                style={{
+                  left: pos.left,
+                  top: pos.top,
+                  width: 400,
+                  paddingTop: 348,
+                  transform: `rotate(${pos.rotate}deg)`,
+                  transformOrigin: "200px 170px",
+                  zIndex: 500,
+                }}
+              >
                 <div
-                  className="mt-2 pointer-events-none select-none px-4 py-3"
+                  className="px-4 py-3"
                   style={{
                     backgroundColor: "hsl(38 20% 94% / 0.82)",
                     backdropFilter: "blur(3px)",
                     WebkitBackdropFilter: "blur(3px)",
                     maxWidth: 280,
-                    margin: "8px auto 0",
+                    margin: "0 auto",
                   }}
                 >
                   <div
@@ -339,6 +372,7 @@ export default function Home() {
               </div>
             );
           })}
+
         </div>
 
         <div

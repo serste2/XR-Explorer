@@ -9,6 +9,7 @@ interface ClusterImage {
 interface ImageClusterProps {
   images: ClusterImage[];
   clusterId: string;
+  onHoverChange?: (hovered: boolean) => void;
 }
 
 function hashId(str: string): number {
@@ -80,7 +81,7 @@ function buildPositions(total: number, clusterSeed: number) {
   return { basePositions, scatterPositions };
 }
 
-export function ImageCluster({ images, clusterId }: ImageClusterProps) {
+export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
   const total = images.length;
 
@@ -103,8 +104,8 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
     <div
       className="relative flex items-center justify-center cursor-pointer"
       style={{ width: 400, height: 340 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() => { setHovered(true);  onHoverChange?.(true);  }}
+      onMouseLeave={() => { setHovered(false); onHoverChange?.(false); }}
       data-testid={`cluster-${clusterId}`}
     >
       {images.map((img, i) => {
