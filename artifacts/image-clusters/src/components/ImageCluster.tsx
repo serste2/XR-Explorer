@@ -152,28 +152,6 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
         );
       })}
 
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        animate={{ opacity: hovered ? 0 : 1 }}
-        transition={{ duration: 0.22 }}
-        style={{ zIndex: 220 }}
-      >
-        <div
-          className="flex items-center justify-center"
-          style={{
-            width: 42,
-            height: 42,
-            border: "1px solid hsl(4 78% 44% / 0.5)",
-            background: "hsl(38 20% 94% / 0.75)",
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="hsl(4 78% 44%)" strokeWidth="1.5">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </div>
-      </motion.div>
-
     </div>
   );
 }

@@ -235,12 +235,7 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
 
   const bgImage = [crumpleGrad, ruledGrad].filter(Boolean).join(", ");
 
-  const SHADOW_BOX = "8px 4px 0px rgba(0,0,0,0.52), 15px 8px 16px rgba(0,0,0,0.26), 24px 14px 28px rgba(0,0,0,0.11)";
   const SHADOW_DROP = "drop-shadow(8px 4px 0px rgba(0,0,0,0.52)) drop-shadow(15px 8px 16px rgba(0,0,0,0.26)) drop-shadow(24px 14px 28px rgba(0,0,0,0.11))";
-
-  const useDropShadow = hasClip;
-  const hardShadow = useDropShadow ? SHADOW_DROP : undefined;
-  const boxShadow  = useDropShadow ? undefined : SHADOW_BOX;
 
   const padTop = needsTornClip
     ? (paper.edge === "top" || paper.edge === "both" ? 20 : 12)
@@ -271,11 +266,14 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
       style={{
         maxWidth: 280,
         margin: "0 auto",
+        filter: SHADOW_DROP,
+      }}
+    >
+    <div
+      style={{
         position: "relative",
         overflow: "hidden",
         clipPath,
-        filter: hardShadow,
-        boxShadow,
         backgroundColor: paper.bg,
         backgroundImage: bgImage,
         paddingTop: padTop,
@@ -495,6 +493,7 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
       >
         {title}
       </div>
+    </div>
     </motion.div>
   );
 }
