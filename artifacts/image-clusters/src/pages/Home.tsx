@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ImageCluster } from "@/components/ImageCluster";
 import { PaperLabel } from "@/components/PaperLabel";
+import { MagnifyingCursor } from "@/components/MagnifyingCursor";
 import { usePaperSound } from "@/hooks/usePaperSound";
-import deskBg from "@assets/desk-bg.png";
+import deskBg from "@assets/Cluttered_desk_of_a_journalist_in_action_(1)_1775213961904.png";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
 import img02 from "@assets/XR-Explorer_0020_Layer-28_1775200518773.png";
@@ -40,18 +41,20 @@ import b4 from "@assets/55_1775207494847.png";
 import b5 from "@assets/66_1775207494848.png";
 import b6 from "@assets/77_1775207494848.png";
 
-const BG = "hsl(38 20% 94%)";
 const TEXT_DARK = "hsl(220 18% 12%)";
 const TEXT_MID = "hsl(220 8% 45%)";
 const TEXT_DIM = "hsl(220 8% 62%)";
 const ACCENT = "hsl(4 78% 44%)";
 const BORDER = "hsl(36 14% 80%)";
 
-// Row 1: small · tiny · BIG(right-edge → scatters off-screen right)
-// Row 2: tiny  · medium · small
-// Row 3: BIG(left-edge → scatters off-screen left) · tiny · small
-// Row 4: small · medium · tiny
-// Row 5: small · tiny
+const BG_SHARED = {
+  backgroundImage: `url(${deskBg})`,
+  backgroundSize: "cover",
+  backgroundPosition: "center top",
+  backgroundRepeat: "no-repeat" as const,
+  backgroundAttachment: "local" as const,
+};
+
 const clusters = [
   // ── row 1 ──────────────────────────────────────────
   {
@@ -177,29 +180,26 @@ const clusters = [
   },
 ];
 
-// labelTop = imageStackBottom − 35 → ~35 px of label top hidden under the last photo.
-// imageStackBottom ≈ 225 + numImages × 6  (derived from ImageCluster buildPositions).
-// Constraint: clusterTop + labelTop + 80 ≤ nextRowMinTop.
 const SCATTER: { left: string; top: number; rotate: number; labelTop: number }[] = [
   // row 1 — next row min top 340
-  { left: "2%",  top: 10,   rotate: -1.4, labelTop: 202 }, // 2 imgs  → overlap 35 px
-  { left: "35%", top: 50,   rotate:  0.7, labelTop: 196 }, // 1 img   → overlap 35 px
-  { left: "65%", top: 0,    rotate: -0.5, labelTop: 220 }, // 5 imgs  → overlap 35 px
+  { left: "2%",  top: 10,   rotate: -1.4, labelTop: 202 },
+  { left: "35%", top: 50,   rotate:  0.7, labelTop: 196 },
+  { left: "65%", top: 0,    rotate: -0.5, labelTop: 220 },
   // row 2 — next row min top 720
-  { left: "10%", top: 390,  rotate:  1.3, labelTop: 196 }, // 1 img   → overlap 35 px
-  { left: "44%", top: 340,  rotate: -0.9, labelTop: 208 }, // 3 imgs  → overlap 35 px
-  { left: "68%", top: 410,  rotate:  1.7, labelTop: 202 }, // 2 imgs  → overlap 35 px
+  { left: "10%", top: 390,  rotate:  1.3, labelTop: 196 },
+  { left: "44%", top: 340,  rotate: -0.9, labelTop: 208 },
+  { left: "68%", top: 410,  rotate:  1.7, labelTop: 202 },
   // row 3 — next row min top 1080
-  { left: "1%",  top: 770,  rotate: -0.4, labelTop: 229 }, // 7 imgs  → overlap 38 px (max 230)
-  { left: "32%", top: 720,  rotate:  1.1, labelTop: 196 }, // 1 img   → overlap 35 px
-  { left: "63%", top: 750,  rotate: -1.6, labelTop: 202 }, // 2 imgs  → overlap 35 px
+  { left: "1%",  top: 770,  rotate: -0.4, labelTop: 229 },
+  { left: "32%", top: 720,  rotate:  1.1, labelTop: 196 },
+  { left: "63%", top: 750,  rotate: -1.6, labelTop: 202 },
   // row 4 — next row min top 1460
-  { left: "13%", top: 1120, rotate:  0.6, labelTop: 202 }, // 2 imgs  → overlap 35 px
-  { left: "45%", top: 1080, rotate: -1.3, labelTop: 208 }, // 3 imgs  → overlap 35 px
-  { left: "65%", top: 1140, rotate:  0.8, labelTop: 196 }, // 1 img   → overlap 35 px
-  // row 5 — last row, no next-row constraint
-  { left: "18%", top: 1480, rotate: -0.7, labelTop: 202 }, // 2 imgs  → overlap 35 px
-  { left: "52%", top: 1460, rotate:  1.5, labelTop: 196 }, // 1 img   → overlap 35 px
+  { left: "13%", top: 1120, rotate:  0.6, labelTop: 202 },
+  { left: "45%", top: 1080, rotate: -1.3, labelTop: 208 },
+  { left: "65%", top: 1140, rotate:  0.8, labelTop: 196 },
+  // row 5 — last row
+  { left: "18%", top: 1480, rotate: -0.7, labelTop: 202 },
+  { left: "52%", top: 1460, rotate:  1.5, labelTop: 196 },
 ];
 
 export default function Home() {
@@ -211,22 +211,43 @@ export default function Home() {
       className="relative min-h-screen overflow-hidden"
       style={{ background: "hsl(30 15% 12%)" }}
     >
+      {/* ── background layer 1: sharp base image ── */}
       <div
         aria-hidden="true"
         style={{
           position: "absolute",
           inset: 0,
           zIndex: 0,
-          backgroundImage: `url(${deskBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center top",
-          backgroundRepeat: "no-repeat",
-          backgroundAttachment: "local",
-          filter: "blur(2px)",
-          transform: "scale(1.04)",
-          transformOrigin: "top center",
+          ...BG_SHARED,
         }}
       />
+      {/* ── background layer 2: 1.5px blur, transparent at focal centre ── */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 0,
+          ...BG_SHARED,
+          filter: "blur(1.5px)",
+          maskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)",
+          WebkitMaskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)",
+        }}
+      />
+      {/* ── background layer 3: 3px blur, only far edges ── */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 0,
+          ...BG_SHARED,
+          filter: "blur(3px)",
+          maskImage: "radial-gradient(ellipse 30% 28% at 50% 42%, transparent 0%, white 90%)",
+          WebkitMaskImage: "radial-gradient(ellipse 30% 28% at 50% 42%, transparent 0%, white 90%)",
+        }}
+      />
+
       <header
         className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
         style={{ borderBottom: `1px solid ${BORDER}` }}
@@ -302,139 +323,7 @@ export default function Home() {
 
         <div className="relative w-full mt-8" style={{ height: 2050 }}>
 
-          {/* ── coffee stains ── z-index 5: above desk bg (0), under clusters (30) */}
-          {/* stain A: double ring — row-2 open left strip (0–128 px before cluster-4 at 10%) */}
-          <div aria-hidden="true" style={{
-            position: "absolute", left: 0, top: 505,
-            width: 128, height: 96, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
-            background: `radial-gradient(ellipse at center,
-              transparent 45%, rgba(188,118,42,0.84) 46%,
-              rgba(188,118,42,0.94) 54%, rgba(188,118,42,0.26) 62%, transparent 70%)`,
-            transform: "rotate(-11deg)",
-          }} />
-          <div aria-hidden="true" style={{
-            position: "absolute", left: 18, top: 540,
-            width: 82, height: 62, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
-            background: `radial-gradient(ellipse at center,
-              transparent 42%, rgba(168,100,28,0.78) 43%,
-              rgba(168,100,28,0.88) 52%, rgba(168,100,28,0.18) 60%, transparent 68%)`,
-            transform: "rotate(8deg)",
-          }} />
-          {/* stain B: single ring — row-4 open left strip (0–166 px before cluster-10 at 13%) */}
-          <div aria-hidden="true" style={{
-            position: "absolute", left: 4, top: 1210,
-            width: 154, height: 114, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
-            background: `radial-gradient(ellipse at center,
-              transparent 47%, rgba(192,122,44,0.86) 48%,
-              rgba(192,122,44,0.95) 56%, rgba(192,122,44,0.24) 64%, transparent 73%)`,
-            transform: "rotate(12deg)",
-          }} />
-          <div aria-hidden="true" style={{
-            position: "absolute", left: 12, top: 1234,
-            width: 132, height: 98, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
-            background: `radial-gradient(ellipse at 44% 52%,
-              rgba(168,100,28,0.16) 0%, transparent 52%)`,
-          }} />
-
-          {/* ── desk props ── android phones & drone ── z-index 8 */}
-
-          {/* Phone 1 — dark graphite Android, right strip between rows 1–2 */}
-          <div aria-hidden="true" style={{
-            position: "absolute", left: "calc(100% - 86px)", top: 230,
-            zIndex: 8, pointerEvents: "none", transform: "rotate(-16deg)",
-            filter: "drop-shadow(5px 3px 6px rgba(0,0,0,0.60)) drop-shadow(11px 7px 18px rgba(0,0,0,0.30))",
-          }}>
-            <svg width="66" height="126" viewBox="0 0 66 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="1" y="1" width="64" height="124" rx="10" fill="#1b1d23" stroke="#2d2f38" strokeWidth="1.5"/>
-              <rect x="5" y="9" width="56" height="102" rx="4" fill="#10131a"/>
-              <rect x="5" y="9" width="56" height="102" rx="4" fill="url(#ph1sheen)"/>
-              <circle cx="33" cy="5.5" r="2.2" fill="#141416" stroke="#252528" strokeWidth="0.5"/>
-              <rect x="23" y="117" width="20" height="3" rx="1.5" fill="#26282f"/>
-              <rect x="0" y="28" width="1.5" height="11" rx="0.75" fill="#26282f"/>
-              <rect x="0" y="43" width="1.5" height="17" rx="0.75" fill="#26282f"/>
-              <rect x="64.5" y="36" width="1.5" height="15" rx="0.75" fill="#26282f"/>
-              <rect x="26" y="122" width="14" height="3" rx="1.5" fill="#16181f"/>
-              <defs>
-                <linearGradient id="ph1sheen" x1="5" y1="9" x2="61" y2="111" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="rgba(90,110,160,0.22)"/>
-                  <stop offset="38%" stopColor="rgba(90,110,160,0.04)"/>
-                  <stop offset="100%" stopColor="rgba(0,0,0,0.10)"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          {/* Phone 2 — dark navy Android, right strip between rows 4–5 */}
-          <div aria-hidden="true" style={{
-            position: "absolute", left: "calc(100% - 104px)", top: 1358,
-            zIndex: 8, pointerEvents: "none", transform: "rotate(11deg)",
-            filter: "drop-shadow(5px 3px 6px rgba(0,0,0,0.60)) drop-shadow(11px 7px 18px rgba(0,0,0,0.30))",
-          }}>
-            <svg width="66" height="126" viewBox="0 0 66 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="1" y="1" width="64" height="124" rx="9" fill="#181c24" stroke="#272b36" strokeWidth="1.5"/>
-              <rect x="5" y="9" width="56" height="102" rx="4" fill="#0d1118"/>
-              <rect x="5" y="9" width="56" height="102" rx="4" fill="url(#ph2sheen)"/>
-              {/* punch-hole camera */}
-              <circle cx="33" cy="16" r="3.4" fill="#080b10"/>
-              <circle cx="33" cy="16" r="2.2" fill="#060810"/>
-              <circle cx="33" cy="16" r="1.1" fill="#0a0d15"/>
-              <rect x="23" y="117" width="20" height="3" rx="1.5" fill="#222530"/>
-              <rect x="0" y="30" width="1.5" height="10" rx="0.75" fill="#222530"/>
-              <rect x="0" y="44" width="1.5" height="16" rx="0.75" fill="#222530"/>
-              <rect x="64.5" y="38" width="1.5" height="14" rx="0.75" fill="#222530"/>
-              <rect x="26" y="122" width="14" height="3" rx="1.5" fill="#141820"/>
-              <defs>
-                <linearGradient id="ph2sheen" x1="5" y1="9" x2="61" y2="111" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="rgba(50,80,150,0.24)"/>
-                  <stop offset="40%" stopColor="rgba(50,80,150,0.04)"/>
-                  <stop offset="100%" stopColor="rgba(0,0,0,0.12)"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          {/* Drone — quadcopter top-down, right strip between rows 2–3 */}
-          <div aria-hidden="true" style={{
-            position: "absolute", left: "calc(100% - 130px)", top: 610,
-            zIndex: 8, pointerEvents: "none", transform: "rotate(19deg)",
-            filter: "drop-shadow(5px 3px 8px rgba(0,0,0,0.62)) drop-shadow(12px 6px 20px rgba(0,0,0,0.28))",
-          }}>
-            <svg width="114" height="114" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* arms */}
-              <line x1="57" y1="57" x2="20" y2="20" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
-              <line x1="57" y1="57" x2="94" y2="20" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
-              <line x1="57" y1="57" x2="20" y2="94" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
-              <line x1="57" y1="57" x2="94" y2="94" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
-              {/* motor housings */}
-              <circle cx="20" cy="20" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
-              <circle cx="94" cy="20" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
-              <circle cx="20" cy="94" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
-              <circle cx="94" cy="94" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
-              {/* propeller blades */}
-              <ellipse cx="20" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(40 20 20)"/>
-              <ellipse cx="20" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(130 20 20)"/>
-              <ellipse cx="94" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(-40 94 20)"/>
-              <ellipse cx="94" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(50 94 20)"/>
-              <ellipse cx="20" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(-40 20 94)"/>
-              <ellipse cx="20" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(50 20 94)"/>
-              <ellipse cx="94" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(40 94 94)"/>
-              <ellipse cx="94" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(130 94 94)"/>
-              {/* central body */}
-              <rect x="43" y="43" width="28" height="28" rx="5" fill="#181818" stroke="#2a2a2a" strokeWidth="1.5"/>
-              {/* camera lens */}
-              <circle cx="57" cy="57" r="7" fill="#111111" stroke="#222222" strokeWidth="1"/>
-              <circle cx="57" cy="57" r="4.5" fill="#0c0c0c"/>
-              <circle cx="57" cy="57" r="2.2" fill="#141414"/>
-              <circle cx="55.5" cy="55.5" r="0.9" fill="rgba(255,255,255,0.18)"/>
-              {/* LED indicators: red front, green front-right, white rear */}
-              <circle cx="20" cy="20" r="2.2" fill="rgba(255,50,50,0.80)"/>
-              <circle cx="94" cy="20" r="2.2" fill="rgba(60,200,80,0.80)"/>
-              <circle cx="20" cy="94" r="2.2" fill="rgba(200,200,220,0.65)"/>
-              <circle cx="94" cy="94" r="2.2" fill="rgba(200,200,220,0.65)"/>
-            </svg>
-          </div>
-
-          {/* ── layer 1: cluster images ── z-index elevato solo sull'hovered */}
+          {/* ── layer 1: cluster images ── */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
             const isHovered = hoveredCluster === cluster.id;
@@ -463,7 +352,7 @@ export default function Home() {
             );
           })}
 
-          {/* ── layer 2: paper label badges ── sempre sopra le immagini a riposo */}
+          {/* ── layer 2: paper label badges ── */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelTop: 300 };
             return (
@@ -505,6 +394,9 @@ export default function Home() {
           <div style={{ height: "1px", width: 40, background: BORDER }} />
         </div>
       </main>
+
+      {/* ── global futuristic magnifying cursor ── shown when any cluster is hovered */}
+      <MagnifyingCursor active={hoveredCluster !== null} />
     </div>
   );
 }

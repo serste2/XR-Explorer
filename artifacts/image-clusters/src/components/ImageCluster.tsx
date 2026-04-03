@@ -56,7 +56,7 @@ function buildPositions(total: number, clusterSeed: number) {
       const y = (rand(clusterSeed * 5 + i * 11) - 0.5) * 28;
       const rotate = side * (3 + rand(clusterSeed * 7 + i * 13) * 10);
       const scale = 0.97 + rand(clusterSeed * 9 + i * 17) * 0.04;
-      return { x, y, rotate, scale, delay: i * 0.055 };
+      return { x, y, rotate, scale, delay: i * 0.09 };
     }
 
     const baseAngle = (i / total) * 2 * Math.PI - Math.PI / 2;
@@ -73,7 +73,7 @@ function buildPositions(total: number, clusterSeed: number) {
 
     const scale = 0.94 + rand(clusterSeed * 19 + i * 29) * 0.08;
 
-    const delay = i * 0.04 + rand(clusterSeed * 23 + i * 31) * 0.025;
+    const delay = i * 0.07 + rand(clusterSeed * 23 + i * 31) * 0.025;
 
     return { x, y, rotate, scale, delay };
   });
@@ -93,17 +93,17 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
   );
 
   const spring = useMemo(() => ({
-    stiffHover: 66 + rand(clusterSeed * 41) * 28,
-    stiffRest:  52 + rand(clusterSeed * 43) * 24,
-    dampHover:  18 + rand(clusterSeed * 47) * 10,
-    dampRest:   25 + rand(clusterSeed * 53) * 10,
-    mass:        1.0 + rand(clusterSeed * 59) * 0.55,
+    stiffHover: 38 + rand(clusterSeed * 41) * 18,
+    stiffRest:  30 + rand(clusterSeed * 43) * 14,
+    dampHover:  20 + rand(clusterSeed * 47) * 10,
+    dampRest:   26 + rand(clusterSeed * 53) * 10,
+    mass:       1.6 + rand(clusterSeed * 59) * 0.55,
   }), [clusterSeed]);
 
   return (
     <div
-      className="relative flex items-center justify-center cursor-pointer"
-      style={{ width: 400, height: 340 }}
+      className="relative flex items-center justify-center"
+      style={{ width: 400, height: 340, cursor: hovered ? "none" : "pointer" }}
       onMouseEnter={() => { setHovered(true);  onHoverChange?.(true);  }}
       onMouseLeave={() => { setHovered(false); onHoverChange?.(false); }}
       data-testid={`cluster-${clusterId}`}
@@ -111,7 +111,7 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
       {images.map((img, i) => {
         const base = basePositions[i];
         const scatter = scatterPositions[i];
-        const delay = scatter.delay ?? i * 0.042;
+        const delay = scatter.delay ?? i * 0.07;
 
         return (
           <motion.div
@@ -119,7 +119,6 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
             className="absolute"
             style={{
               zIndex: hovered ? 200 + total - i + 1 : base.zIndex,
-              // light from top-center-left: sharp contact shadow + blurred mid + long rightward tail
               boxShadow: hovered
                 ? "12px 6px 0px rgba(0,0,0,0.56), 22px 12px 20px rgba(0,0,0,0.30), 34px 20px 36px rgba(0,0,0,0.14)"
                 : "8px 4px 0px rgba(0,0,0,0.52), 15px 8px 16px rgba(0,0,0,0.26), 24px 14px 28px rgba(0,0,0,0.11)",
@@ -131,7 +130,7 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
             }
             transition={{
               type: "spring",
-              stiffness: total === 1 ? 58 + rand(clusterSeed * 37) * 12 : hovered ? spring.stiffHover : spring.stiffRest,
+              stiffness: total === 1 ? 40 + rand(clusterSeed * 37) * 10 : hovered ? spring.stiffHover : spring.stiffRest,
               damping:   total === 1 ? 26 + rand(clusterSeed * 61) * 6  : hovered ? spring.dampHover  : spring.dampRest,
               mass: spring.mass,
               delay,
@@ -174,6 +173,7 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
           </svg>
         </div>
       </motion.div>
+
     </div>
   );
 }
