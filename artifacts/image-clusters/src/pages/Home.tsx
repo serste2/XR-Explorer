@@ -30,6 +30,13 @@ import newH from "@assets/XR-Explorer_0003_Layer-1_1775204260456.png";
 import newI from "@assets/XR-Explorer_0000_Layer-13_1775204260456.png";
 import ccijNew from "@assets/XR-Explorer_0003_Layer-36_1775206350949.png";
 
+import b1 from "@assets/XR-Explorer_0004_Layer-9_1775206942114.png";
+import b2 from "@assets/22_1775207467987.png";
+import b3 from "@assets/44_1775207467987.png";
+import b4 from "@assets/55_1775207494847.png";
+import b5 from "@assets/66_1775207494848.png";
+import b6 from "@assets/77_1775207494848.png";
+
 const BG = "hsl(38 20% 94%)";
 const TEXT_DARK = "hsl(220 18% 12%)";
 const TEXT_MID = "hsl(220 8% 45%)";
@@ -120,9 +127,35 @@ const clusters = [
       { src: newI, alt: "XR scene F1" },
     ],
   },
+  {
+    id: "cluster-12",
+    images: [
+      { src: b1, alt: "XR scene G1" },
+      { src: b2, alt: "XR scene G2" },
+      { src: b3, alt: "XR scene G3" },
+    ],
+  },
+  {
+    id: "cluster-13",
+    images: [
+      { src: b4, alt: "XR scene H1" },
+    ],
+  },
+  {
+    id: "cluster-14",
+    images: [
+      { src: b5, alt: "XR scene I1" },
+    ],
+  },
+  {
+    id: "cluster-15",
+    images: [
+      { src: b6, alt: "XR scene J1" },
+    ],
+  },
 ];
 
-const ROW_OFFSETS = [40, 80, 10, 55, 30, 60, 20, 70, 15, 50, 35];
+const ROW_OFFSETS = [40, 80, 10, 55, 30, 60, 20, 70, 15, 50, 35, 65, 25, 75, 45];
 
 export default function Home() {
   return (
