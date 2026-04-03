@@ -337,6 +337,104 @@ export default function Home() {
               rgba(168,100,28,0.16) 0%, transparent 52%)`,
           }} />
 
+          {/* ── desk props ── android phones & drone ── z-index 8 */}
+
+          {/* Phone 1 — dark graphite Android, right strip between rows 1–2 */}
+          <div aria-hidden="true" style={{
+            position: "absolute", left: "calc(100% - 86px)", top: 230,
+            zIndex: 8, pointerEvents: "none", transform: "rotate(-16deg)",
+            filter: "drop-shadow(5px 3px 6px rgba(0,0,0,0.60)) drop-shadow(11px 7px 18px rgba(0,0,0,0.30))",
+          }}>
+            <svg width="66" height="126" viewBox="0 0 66 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="64" height="124" rx="10" fill="#1b1d23" stroke="#2d2f38" strokeWidth="1.5"/>
+              <rect x="5" y="9" width="56" height="102" rx="4" fill="#10131a"/>
+              <rect x="5" y="9" width="56" height="102" rx="4" fill="url(#ph1sheen)"/>
+              <circle cx="33" cy="5.5" r="2.2" fill="#141416" stroke="#252528" strokeWidth="0.5"/>
+              <rect x="23" y="117" width="20" height="3" rx="1.5" fill="#26282f"/>
+              <rect x="0" y="28" width="1.5" height="11" rx="0.75" fill="#26282f"/>
+              <rect x="0" y="43" width="1.5" height="17" rx="0.75" fill="#26282f"/>
+              <rect x="64.5" y="36" width="1.5" height="15" rx="0.75" fill="#26282f"/>
+              <rect x="26" y="122" width="14" height="3" rx="1.5" fill="#16181f"/>
+              <defs>
+                <linearGradient id="ph1sheen" x1="5" y1="9" x2="61" y2="111" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="rgba(90,110,160,0.22)"/>
+                  <stop offset="38%" stopColor="rgba(90,110,160,0.04)"/>
+                  <stop offset="100%" stopColor="rgba(0,0,0,0.10)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          {/* Phone 2 — dark navy Android, right strip between rows 4–5 */}
+          <div aria-hidden="true" style={{
+            position: "absolute", left: "calc(100% - 104px)", top: 1358,
+            zIndex: 8, pointerEvents: "none", transform: "rotate(11deg)",
+            filter: "drop-shadow(5px 3px 6px rgba(0,0,0,0.60)) drop-shadow(11px 7px 18px rgba(0,0,0,0.30))",
+          }}>
+            <svg width="66" height="126" viewBox="0 0 66 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="64" height="124" rx="9" fill="#181c24" stroke="#272b36" strokeWidth="1.5"/>
+              <rect x="5" y="9" width="56" height="102" rx="4" fill="#0d1118"/>
+              <rect x="5" y="9" width="56" height="102" rx="4" fill="url(#ph2sheen)"/>
+              {/* punch-hole camera */}
+              <circle cx="33" cy="16" r="3.4" fill="#080b10"/>
+              <circle cx="33" cy="16" r="2.2" fill="#060810"/>
+              <circle cx="33" cy="16" r="1.1" fill="#0a0d15"/>
+              <rect x="23" y="117" width="20" height="3" rx="1.5" fill="#222530"/>
+              <rect x="0" y="30" width="1.5" height="10" rx="0.75" fill="#222530"/>
+              <rect x="0" y="44" width="1.5" height="16" rx="0.75" fill="#222530"/>
+              <rect x="64.5" y="38" width="1.5" height="14" rx="0.75" fill="#222530"/>
+              <rect x="26" y="122" width="14" height="3" rx="1.5" fill="#141820"/>
+              <defs>
+                <linearGradient id="ph2sheen" x1="5" y1="9" x2="61" y2="111" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="rgba(50,80,150,0.24)"/>
+                  <stop offset="40%" stopColor="rgba(50,80,150,0.04)"/>
+                  <stop offset="100%" stopColor="rgba(0,0,0,0.12)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          {/* Drone — quadcopter top-down, right strip between rows 2–3 */}
+          <div aria-hidden="true" style={{
+            position: "absolute", left: "calc(100% - 130px)", top: 610,
+            zIndex: 8, pointerEvents: "none", transform: "rotate(19deg)",
+            filter: "drop-shadow(5px 3px 8px rgba(0,0,0,0.62)) drop-shadow(12px 6px 20px rgba(0,0,0,0.28))",
+          }}>
+            <svg width="114" height="114" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* arms */}
+              <line x1="57" y1="57" x2="20" y2="20" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
+              <line x1="57" y1="57" x2="94" y2="20" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
+              <line x1="57" y1="57" x2="20" y2="94" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
+              <line x1="57" y1="57" x2="94" y2="94" stroke="#242424" strokeWidth="7" strokeLinecap="round"/>
+              {/* motor housings */}
+              <circle cx="20" cy="20" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
+              <circle cx="94" cy="20" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
+              <circle cx="20" cy="94" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
+              <circle cx="94" cy="94" r="15" fill="#1e1e1e" stroke="#303030" strokeWidth="1.5"/>
+              {/* propeller blades */}
+              <ellipse cx="20" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(40 20 20)"/>
+              <ellipse cx="20" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(130 20 20)"/>
+              <ellipse cx="94" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(-40 94 20)"/>
+              <ellipse cx="94" cy="20" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(50 94 20)"/>
+              <ellipse cx="20" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(-40 20 94)"/>
+              <ellipse cx="20" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(50 20 94)"/>
+              <ellipse cx="94" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(40 94 94)"/>
+              <ellipse cx="94" cy="94" rx="11" ry="2.8" fill="#2e2e2e" transform="rotate(130 94 94)"/>
+              {/* central body */}
+              <rect x="43" y="43" width="28" height="28" rx="5" fill="#181818" stroke="#2a2a2a" strokeWidth="1.5"/>
+              {/* camera lens */}
+              <circle cx="57" cy="57" r="7" fill="#111111" stroke="#222222" strokeWidth="1"/>
+              <circle cx="57" cy="57" r="4.5" fill="#0c0c0c"/>
+              <circle cx="57" cy="57" r="2.2" fill="#141414"/>
+              <circle cx="55.5" cy="55.5" r="0.9" fill="rgba(255,255,255,0.18)"/>
+              {/* LED indicators: red front, green front-right, white rear */}
+              <circle cx="20" cy="20" r="2.2" fill="rgba(255,50,50,0.80)"/>
+              <circle cx="94" cy="20" r="2.2" fill="rgba(60,200,80,0.80)"/>
+              <circle cx="20" cy="94" r="2.2" fill="rgba(200,200,220,0.65)"/>
+              <circle cx="94" cy="94" r="2.2" fill="rgba(200,200,220,0.65)"/>
+            </svg>
+          </div>
+
           {/* ── layer 1: cluster images ── z-index elevato solo sull'hovered */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
