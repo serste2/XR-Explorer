@@ -47,110 +47,119 @@ const BORDER = "hsl(36 14% 80%)";
 const clusters = [
   {
     id: "cluster-1",
+    title: "An Encroaching Desert",
     images: [
-      { src: img01, alt: "XR scene 1" },
-      { src: img02, alt: "XR scene 2" },
+      { src: img01, alt: "Voxels immersive room 1" },
+      { src: img02, alt: "Voxels immersive room 2" },
     ],
   },
   {
     id: "cluster-2",
+    title: "Ship at Sea",
     images: [
-      { src: img03, alt: "XR scene 3" },
-      { src: img04, alt: "XR scene 4" },
+      { src: img03, alt: "Ship at Sea 1" },
+      { src: img04, alt: "Ship at Sea 2" },
     ],
   },
   {
     id: "cluster-3",
+    title: "R.O.S. · Rivers of Sewage",
     images: [
-      { src: img05, alt: "XR scene 5" },
-      { src: img06, alt: "XR scene 6" },
+      { src: img05, alt: "R.O.S. 1" },
+      { src: img06, alt: "R.O.S. 2" },
     ],
   },
   {
     id: "cluster-4",
+    title: "The Data Vault Canyon",
     images: [
-      { src: img07, alt: "XR scene 7" },
-      { src: img08, alt: "XR scene 8" },
-      { src: img10, alt: "XR scene 10" },
-      { src: img11, alt: "XR scene 11" },
-      { src: ccijNew, alt: "CCIJ XR scene" },
+      { src: img07, alt: "Data Vault Canyon 1" },
+      { src: img08, alt: "Data Vault Canyon 2" },
+      { src: img10, alt: "Data Vault Canyon 3" },
+      { src: img11, alt: "Data Vault Canyon 4" },
+      { src: ccijNew, alt: "Data Vault Canyon 5" },
     ],
   },
   {
     id: "cluster-5",
+    title: "Democracy Deferred · Shield Your Vote",
     images: [
-      { src: img13, alt: "XR scene 13" },
-      { src: img14, alt: "XR scene 14" },
-      { src: img15, alt: "XR scene 15" },
-      { src: img16, alt: "XR scene 16" },
-      { src: img17, alt: "XR scene 17" },
-      { src: img18, alt: "XR scene 18" },
-      { src: img19, alt: "XR scene 19" },
+      { src: img13, alt: "Democracy Deferred 1" },
+      { src: img14, alt: "Democracy Deferred 2" },
+      { src: img15, alt: "Democracy Deferred 3" },
+      { src: img16, alt: "Democracy Deferred 4" },
+      { src: img17, alt: "Democracy Deferred 5" },
+      { src: img18, alt: "Democracy Deferred 6" },
+      { src: img19, alt: "Democracy Deferred 7" },
     ],
   },
   {
     id: "cluster-6",
+    title: "Glowing Paths",
     images: [
-      { src: newA, alt: "XR scene A1" },
-      { src: newB, alt: "XR scene A2" },
-      { src: newC, alt: "XR scene A3" },
+      { src: newA, alt: "Glowing Paths 1" },
+      { src: newB, alt: "Glowing Paths 2" },
+      { src: newC, alt: "Glowing Paths 3" },
     ],
   },
   {
     id: "cluster-7",
+    title: "Not the Kind of Life",
     images: [
-      { src: newD, alt: "XR scene B1" },
-      { src: newE, alt: "XR scene B2" },
+      { src: newD, alt: "Not the Kind of Life 1" },
+      { src: newE, alt: "Not the Kind of Life 2" },
     ],
   },
   {
     id: "cluster-8",
+    title: "Blind Eye",
     images: [
-      { src: newF, alt: "XR scene C1" },
+      { src: newF, alt: "Blind Eye exhibition" },
     ],
   },
   {
     id: "cluster-9",
+    title: "CCIJ Voxels Wearables",
     images: [
-      { src: newG, alt: "XR scene D1" },
+      { src: newG, alt: "CCIJ Voxels Wearables" },
     ],
   },
   {
     id: "cluster-10",
+    title: "The Windhoek Exhibition",
     images: [
-      { src: newH, alt: "XR scene E1" },
+      { src: newH, alt: "Windhoek Direct Potable Reuse Plant" },
     ],
   },
   {
     id: "cluster-11",
+    title: "Data Puddles · PuddlePlacer",
     images: [
-      { src: newI, alt: "XR scene F1" },
+      { src: newI, alt: "Data Puddles WebXR" },
     ],
   },
   {
     id: "cluster-12",
+    title: "Data Viz Happenings",
     images: [
-      { src: b1, alt: "XR scene G1" },
-      { src: b2, alt: "XR scene G2" },
-      { src: b3, alt: "XR scene G3" },
+      { src: b1, alt: "Data Viz Happenings 1" },
+      { src: b2, alt: "Data Viz Happenings 2" },
+      { src: b3, alt: "Data Viz Happenings 3" },
     ],
   },
   {
     id: "cluster-13",
+    title: "The CCIJ in Web3",
     images: [
-      { src: b4, alt: "XR scene H1" },
+      { src: b4, alt: "CCIJ in Web3 — Slideshow Photography Exhibition" },
+      { src: b6, alt: "CCIJ in Web3 — Data Visualization Lab" },
     ],
   },
   {
     id: "cluster-14",
+    title: "Choose & Wear",
     images: [
-      { src: b5, alt: "XR scene I1" },
-    ],
-  },
-  {
-    id: "cluster-15",
-    images: [
-      { src: b6, alt: "XR scene J1" },
+      { src: b5, alt: "Choose & Wear — AR Swag CCIJ Hat and Beanie" },
     ],
   },
 ];
@@ -168,9 +177,8 @@ const SCATTER: { left: string; top: number; rotate: number }[] = [
   { left: "13%", top: 1120, rotate:  0.6 },
   { left: "45%", top: 1080, rotate: -1.3 },
   { left: "65%", top: 1140, rotate:  0.8 },
-  { left: "4%",  top: 1480, rotate: -0.7 },
-  { left: "35%", top: 1510, rotate:  1.5 },
-  { left: "63%", top: 1460, rotate: -1.0 },
+  { left: "18%", top: 1480, rotate: -0.7 },
+  { left: "52%", top: 1460, rotate:  1.5 },
 ];
 
 export default function Home() {
@@ -266,7 +274,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative w-full mt-8" style={{ height: 1900 }}>
+        <div className="relative w-full mt-8" style={{ height: 2050 }}>
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
             return (
@@ -281,12 +289,40 @@ export default function Home() {
                 }}
               >
                 <ImageCluster images={cluster.images} clusterId={cluster.id} />
-                <div className="mt-3 text-center pointer-events-none select-none">
-                  <span
-                    style={{ color: TEXT_DIM, fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.65rem", letterSpacing: "0.2em" }}
+                <div
+                  className="mt-2 pointer-events-none select-none px-4 py-3"
+                  style={{
+                    backgroundColor: "hsl(38 20% 94% / 0.82)",
+                    backdropFilter: "blur(3px)",
+                    WebkitBackdropFilter: "blur(3px)",
+                    maxWidth: 280,
+                    margin: "8px auto 0",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "'DM Serif Display', serif",
+                      color: ACCENT,
+                      fontSize: "1.8rem",
+                      fontWeight: 400,
+                      lineHeight: 1,
+                      marginBottom: "0.3rem",
+                    }}
                   >
                     {String(idx + 1).padStart(2, "0")}
-                  </span>
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "'DM Mono', monospace",
+                      color: TEXT_DARK,
+                      fontSize: "0.62rem",
+                      fontWeight: 300,
+                      letterSpacing: "0.04em",
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {cluster.title}
+                  </div>
                 </div>
               </div>
             );
