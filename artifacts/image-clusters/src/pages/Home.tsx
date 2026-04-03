@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ImageCluster } from "@/components/ImageCluster";
+import { PaperLabel } from "@/components/PaperLabel";
 import deskBg from "@assets/desk-bg.png";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
@@ -317,7 +318,7 @@ export default function Home() {
             );
           })}
 
-          {/* ── layer 2: label badges ── sempre sopra le immagini a riposo */}
+          {/* ── layer 2: paper label badges ── sempre sopra le immagini a riposo */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
             return (
@@ -334,41 +335,13 @@ export default function Home() {
                   zIndex: 500,
                 }}
               >
-                <div
-                  className="px-4 py-3"
-                  style={{
-                    backgroundColor: "hsl(38 20% 94% / 0.82)",
-                    backdropFilter: "blur(3px)",
-                    WebkitBackdropFilter: "blur(3px)",
-                    maxWidth: 280,
-                    margin: "0 auto",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: "'DM Serif Display', serif",
-                      color: ACCENT,
-                      fontSize: "1.8rem",
-                      fontWeight: 400,
-                      lineHeight: 1,
-                      marginBottom: "0.3rem",
-                    }}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: "'DM Mono', monospace",
-                      color: TEXT_DARK,
-                      fontSize: "0.62rem",
-                      fontWeight: 300,
-                      letterSpacing: "0.04em",
-                      lineHeight: 1.45,
-                    }}
-                  >
-                    {cluster.title}
-                  </div>
-                </div>
+                <PaperLabel
+                  idx={idx}
+                  title={cluster.title}
+                  clusterId={cluster.id}
+                  hovered={hoveredCluster === cluster.id}
+                  numImages={cluster.images.length}
+                />
               </div>
             );
           })}
