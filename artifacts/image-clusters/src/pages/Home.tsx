@@ -44,7 +44,13 @@ const TEXT_DIM = "hsl(220 8% 62%)";
 const ACCENT = "hsl(4 78% 44%)";
 const BORDER = "hsl(36 14% 80%)";
 
+// Row 1: small · tiny · BIG(right-edge → scatters off-screen right)
+// Row 2: tiny  · medium · small
+// Row 3: BIG(left-edge → scatters off-screen left) · tiny · small
+// Row 4: small · medium · tiny
+// Row 5: small · tiny
 const clusters = [
+  // ── row 1 ──────────────────────────────────────────
   {
     id: "cluster-1",
     title: "An Encroaching Desert",
@@ -54,19 +60,10 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-2",
-    title: "Ship at Sea",
+    id: "cluster-8",
+    title: "Blind Eye",
     images: [
-      { src: img03, alt: "Ship at Sea 1" },
-      { src: img04, alt: "Ship at Sea 2" },
-    ],
-  },
-  {
-    id: "cluster-3",
-    title: "R.O.S. · Rivers of Sewage",
-    images: [
-      { src: img05, alt: "R.O.S. 1" },
-      { src: img06, alt: "R.O.S. 2" },
+      { src: newF, alt: "Blind Eye exhibition" },
     ],
   },
   {
@@ -80,6 +77,32 @@ const clusters = [
       { src: ccijNew, alt: "Data Vault Canyon 5" },
     ],
   },
+  // ── row 2 ──────────────────────────────────────────
+  {
+    id: "cluster-9",
+    title: "CCIJ Voxels Wearables",
+    images: [
+      { src: newG, alt: "CCIJ Voxels Wearables" },
+    ],
+  },
+  {
+    id: "cluster-12",
+    title: "Data Viz Happenings",
+    images: [
+      { src: b1, alt: "Data Viz Happenings 1" },
+      { src: b2, alt: "Data Viz Happenings 2" },
+      { src: b3, alt: "Data Viz Happenings 3" },
+    ],
+  },
+  {
+    id: "cluster-2",
+    title: "Ship at Sea",
+    images: [
+      { src: img03, alt: "Ship at Sea 1" },
+      { src: img04, alt: "Ship at Sea 2" },
+    ],
+  },
+  // ── row 3 ──────────────────────────────────────────
   {
     id: "cluster-5",
     title: "Democracy Deferred · Shield Your Vote",
@@ -94,6 +117,30 @@ const clusters = [
     ],
   },
   {
+    id: "cluster-10",
+    title: "The Windhoek Exhibition",
+    images: [
+      { src: newH, alt: "Windhoek Direct Potable Reuse Plant" },
+    ],
+  },
+  {
+    id: "cluster-3",
+    title: "R.O.S. · Rivers of Sewage",
+    images: [
+      { src: img05, alt: "R.O.S. 1" },
+      { src: img06, alt: "R.O.S. 2" },
+    ],
+  },
+  // ── row 4 ──────────────────────────────────────────
+  {
+    id: "cluster-13",
+    title: "The CCIJ in Web3",
+    images: [
+      { src: b4, alt: "CCIJ in Web3 — Slideshow Photography Exhibition" },
+      { src: b6, alt: "CCIJ in Web3 — Data Visualization Lab" },
+    ],
+  },
+  {
     id: "cluster-6",
     title: "Glowing Paths",
     images: [
@@ -103,56 +150,19 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-7",
-    title: "Not the Kind of Life",
-    images: [
-      { src: newD, alt: "Not the Kind of Life 1" },
-      { src: newE, alt: "Not the Kind of Life 2" },
-    ],
-  },
-  {
-    id: "cluster-8",
-    title: "Blind Eye",
-    images: [
-      { src: newF, alt: "Blind Eye exhibition" },
-    ],
-  },
-  {
-    id: "cluster-9",
-    title: "CCIJ Voxels Wearables",
-    images: [
-      { src: newG, alt: "CCIJ Voxels Wearables" },
-    ],
-  },
-  {
-    id: "cluster-10",
-    title: "The Windhoek Exhibition",
-    images: [
-      { src: newH, alt: "Windhoek Direct Potable Reuse Plant" },
-    ],
-  },
-  {
     id: "cluster-11",
     title: "Data Puddles · PuddlePlacer",
     images: [
       { src: newI, alt: "Data Puddles WebXR" },
     ],
   },
+  // ── row 5 ──────────────────────────────────────────
   {
-    id: "cluster-12",
-    title: "Data Viz Happenings",
+    id: "cluster-7",
+    title: "Not the Kind of Life",
     images: [
-      { src: b1, alt: "Data Viz Happenings 1" },
-      { src: b2, alt: "Data Viz Happenings 2" },
-      { src: b3, alt: "Data Viz Happenings 3" },
-    ],
-  },
-  {
-    id: "cluster-13",
-    title: "The CCIJ in Web3",
-    images: [
-      { src: b4, alt: "CCIJ in Web3 — Slideshow Photography Exhibition" },
-      { src: b6, alt: "CCIJ in Web3 — Data Visualization Lab" },
+      { src: newD, alt: "Not the Kind of Life 1" },
+      { src: newE, alt: "Not the Kind of Life 2" },
     ],
   },
   {
