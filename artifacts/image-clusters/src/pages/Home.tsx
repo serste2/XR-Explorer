@@ -181,18 +181,19 @@ const clusters = [
 // labelOffsetY: px from cluster top where the paper label badge sits,
 //               overlapping the TOP portion of the first image.
 const SCATTER: { left: string; top: number; rotate: number; labelOffsetY: number }[] = [
-  // ── upper desk — lamp sits top-left, clusters start right of it ───────────
-  // 0: Desert (2 imgs) — just right of lamp
-  { left: "22%", top:  30, rotate: -3.2, labelOffsetY: 68 },
+  // ── upper desk — lamp sits top-left, coffee cup is mid-left (~x 12–26%)
+  //   cluster 0 starts at 34% (≈490px) to clear the cup's right edge (~375px)
+  // 0: Desert (2 imgs) — right of the coffee cup
+  { left: "34%", top:  30, rotate: -3.2, labelOffsetY: 68 },
   // 1: Water (1 img) — center-right, near top, slight overlap with 0 right edge
   { left: "50%", top:   0, rotate:  2.1, labelOffsetY: 75 },
   // 2: Sewage (5 imgs, LARGE) — far right, big pile, top
   { left: "62%", top:  25, rotate: -1.0, labelOffsetY: 65 },
 
-  // ── middle desk — coffee spill zone, more organic stacking ────────────────
-  // 3: Blind Eye (1 img) — left side, drops below lamp, overlaps 0 bottom-left
-  { left:  "5%", top: 295, rotate:  4.5, labelOffsetY: 82 },
-  // 4: Dreadlocks (3 imgs) — center, overlaps 0 right edge and 1 left edge
+  // ── middle desk — coffee cup ends at ~y 315; clusters start below it ───────
+  // 3: Blind Eye (1 img) — left side, below the cup
+  { left:  "5%", top: 350, rotate:  4.5, labelOffsetY: 82 },
+  // 4: Dreadlocks (3 imgs) — center-left, overlaps 0 bottom-left / 3 right
   { left: "30%", top: 265, rotate: -2.8, labelOffsetY: 70 },
   // 5: Ship (2 imgs) — right of center, overlaps 2 bottom
   { left: "63%", top: 340, rotate:  3.4, labelOffsetY: 74 },
