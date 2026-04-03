@@ -23,7 +23,6 @@ import img19 from "@assets/XR-Explorer_0008_Layer-16_1775202947630.png";
 const clusters = [
   {
     id: "cluster-1",
-    label: "01",
     images: [
       { src: img01, alt: "XR scene 1" },
       { src: img02, alt: "XR scene 2" },
@@ -31,7 +30,6 @@ const clusters = [
   },
   {
     id: "cluster-2",
-    label: "02",
     images: [
       { src: img03, alt: "XR scene 3" },
       { src: img04, alt: "XR scene 4" },
@@ -39,7 +37,6 @@ const clusters = [
   },
   {
     id: "cluster-3",
-    label: "03",
     images: [
       { src: img05, alt: "XR scene 5" },
       { src: img06, alt: "XR scene 6" },
@@ -47,7 +44,6 @@ const clusters = [
   },
   {
     id: "cluster-4",
-    label: "04",
     images: [
       { src: img07, alt: "XR scene 7" },
       { src: img08, alt: "XR scene 8" },
@@ -59,7 +55,6 @@ const clusters = [
   },
   {
     id: "cluster-5",
-    label: "05",
     images: [
       { src: img13, alt: "XR scene 13" },
       { src: img14, alt: "XR scene 14" },
@@ -72,35 +67,39 @@ const clusters = [
   },
 ];
 
-const ROW_OFFSETS = [20, 60, 0, 40, 20];
+const ROW_OFFSETS = [40, 80, 10, 55, 30];
 
 export default function Home() {
   return (
     <div
       className="relative min-h-screen overflow-hidden"
-      style={{ background: "hsl(32 15% 96%)" }}
+      style={{ background: "hsl(222 20% 6%)" }}
     >
-      <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-10 py-8">
-        <div>
+      <header
+        className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
+        style={{ borderBottom: "1px solid hsl(220 14% 14%)" }}
+      >
+        <div className="flex items-center gap-3">
           <span
-            className="text-sm tracking-[0.3em] uppercase"
-            style={{ color: "hsl(25 12% 45%)", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
+            className="text-xs tracking-[0.25em] uppercase"
+            style={{ color: "hsl(28 82% 56%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
-            Visual
+            bottega di Serste
           </span>
+          <span style={{ color: "hsl(220 14% 22%)" }}>·</span>
           <span
-            className="text-sm tracking-[0.3em] uppercase ml-2"
-            style={{ color: "hsl(25 60% 35%)", fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}
+            className="text-xs tracking-[0.2em] uppercase"
+            style={{ color: "hsl(220 10% 45%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
-            Archive
+            CCIJ
           </span>
         </div>
-        <nav className="flex gap-8">
-          {["Index", "Series", "Contact"].map((item) => (
+        <nav className="flex items-center gap-6">
+          {["Index", "Series", "About"].map((item) => (
             <span
               key={item}
-              className="text-xs tracking-[0.2em] uppercase cursor-pointer transition-opacity hover:opacity-60"
-              style={{ color: "hsl(25 12% 45%)", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
+              className="text-xs tracking-[0.2em] uppercase cursor-pointer transition-opacity hover:opacity-50"
+              style={{ color: "hsl(220 10% 45%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
             >
               {item}
             </span>
@@ -108,30 +107,34 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="relative min-h-screen flex flex-col items-center justify-center px-8 py-28">
-        <div className="text-center mb-16 z-10 pointer-events-none select-none">
-          <p
-            className="text-xs tracking-[0.4em] uppercase mb-5"
-            style={{ color: "hsl(25 12% 55%)", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
-          >
-            Hover to explore
-          </p>
+      <main className="relative min-h-screen flex flex-col items-center justify-center px-8 pt-24 pb-20">
+
+        <div className="text-center mb-4 z-10 pointer-events-none select-none">
           <h1
-            className="text-6xl md:text-7xl leading-none"
-            style={{ fontFamily: "'Playfair Display', serif", color: "hsl(25 20% 12%)", fontWeight: 400 }}
+            className="text-7xl md:text-9xl leading-none tracking-tight"
+            style={{ fontFamily: "'Syne', sans-serif", color: "hsl(40 18% 90%)", fontWeight: 800, letterSpacing: "-0.02em" }}
           >
-            Moments
-          </h1>
-          <h1
-            className="text-6xl md:text-7xl leading-none"
-            style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "hsl(25 60% 35%)", fontWeight: 400 }}
-          >
-            in Focus
+            XR Explorer
           </h1>
         </div>
 
+        <div
+          className="text-center mb-16 z-10 pointer-events-none select-none max-w-2xl mx-auto"
+          style={{ borderTop: "1px solid hsl(220 14% 16%)", paddingTop: "1.25rem", marginTop: "1rem" }}
+        >
+          <p
+            className="text-sm leading-relaxed"
+            style={{ color: "hsl(220 10% 55%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+          >
+            <span style={{ color: "hsl(28 82% 56%)" }}>2D or 3D?</span>
+            {" "}Click on the image clusters and explore — some are portals,
+            some contain selected media from past CCIJ events in XR.{" "}
+            <span style={{ color: "hsl(28 82% 56%)" }}>Have fun!</span>
+          </p>
+        </div>
+
         <div className="relative w-full max-w-7xl">
-          <div className="flex flex-wrap justify-center gap-6 md:gap-2 items-start">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-2 items-start">
             {clusters.map((cluster, idx) => (
               <div
                 key={cluster.id}
@@ -139,12 +142,11 @@ export default function Home() {
                 style={{ marginTop: ROW_OFFSETS[idx] ?? 0 }}
               >
                 <ImageCluster images={cluster.images} clusterId={cluster.id} />
-                <div className="mt-6 text-center pointer-events-none select-none">
+                <div className="mt-5 text-center pointer-events-none select-none">
                   <span
-                    className="text-xs tracking-[0.3em] uppercase"
-                    style={{ color: "hsl(25 12% 50%)", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
+                    style={{ color: "hsl(220 10% 28%)", fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.65rem", letterSpacing: "0.2em" }}
                   >
-                    {cluster.label}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
               </div>
@@ -152,23 +154,18 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-0 right-0 text-center pointer-events-none select-none">
-          <p
-            className="text-xs tracking-[0.3em] uppercase"
-            style={{ color: "hsl(25 12% 65%)", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
+        <div
+          className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-4 pointer-events-none select-none"
+        >
+          <div style={{ height: "1px", width: 40, background: "hsl(220 14% 18%)" }} />
+          <span
+            style={{ color: "hsl(220 10% 30%)", fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.6rem", letterSpacing: "0.3em" }}
           >
-            A curated collection of photographic works
-          </p>
+            XR immersive journalism · bottega di Serste
+          </span>
+          <div style={{ height: "1px", width: 40, background: "hsl(220 14% 18%)" }} />
         </div>
       </main>
-
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse at center, transparent 40%, hsl(32 15% 90% / 0.4) 100%)",
-          zIndex: 0,
-        }}
-      />
     </div>
   );
 }

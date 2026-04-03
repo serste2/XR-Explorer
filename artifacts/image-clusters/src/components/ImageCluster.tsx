@@ -111,16 +111,16 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
         style={{ zIndex: 20 }}
       >
         <div
-          className="rounded-full border flex items-center justify-center"
+          className="flex items-center justify-center"
           style={{
-            width: 52,
-            height: 52,
-            borderColor: "rgba(255,255,255,0.5)",
-            background: "rgba(0,0,0,0.25)",
-            backdropFilter: "blur(6px)",
+            width: 48,
+            height: 48,
+            border: "1px solid hsl(28 82% 56% / 0.6)",
+            background: "hsl(222 20% 6% / 0.6)",
+            backdropFilter: "blur(8px)",
           }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(28 82% 56%)" strokeWidth="1.5">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
         </div>

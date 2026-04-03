@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -51,46 +51,46 @@
 }
 
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
-  --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
 
-  --background: 32 15% 96%;
-  --foreground: 25 20% 12%;
-  --border: 30 12% 82%;
-  --card: 35 18% 98%;
-  --card-foreground: 25 20% 12%;
-  --card-border: 30 12% 86%;
-  --sidebar: 32 15% 96%;
-  --sidebar-foreground: 25 20% 12%;
-  --sidebar-border: 30 12% 82%;
-  --sidebar-primary: 25 60% 35%;
-  --sidebar-primary-foreground: 35 18% 98%;
-  --sidebar-accent: 30 14% 90%;
-  --sidebar-accent-foreground: 25 20% 12%;
-  --sidebar-ring: 25 60% 35%;
-  --popover: 35 18% 98%;
-  --popover-foreground: 25 20% 12%;
-  --popover-border: 30 12% 86%;
-  --primary: 25 60% 35%;
-  --primary-foreground: 35 18% 98%;
-  --secondary: 30 14% 90%;
-  --secondary-foreground: 25 20% 12%;
-  --muted: 30 12% 92%;
-  --muted-foreground: 25 12% 45%;
-  --accent: 30 14% 88%;
-  --accent-foreground: 25 20% 12%;
+  --background: 222 20% 6%;
+  --foreground: 40 18% 90%;
+  --border: 220 14% 18%;
+  --card: 222 18% 9%;
+  --card-foreground: 40 18% 90%;
+  --card-border: 220 14% 16%;
+  --sidebar: 222 20% 6%;
+  --sidebar-foreground: 40 18% 90%;
+  --sidebar-border: 220 14% 18%;
+  --sidebar-primary: 28 82% 56%;
+  --sidebar-primary-foreground: 222 20% 6%;
+  --sidebar-accent: 222 18% 12%;
+  --sidebar-accent-foreground: 40 18% 90%;
+  --sidebar-ring: 28 82% 56%;
+  --popover: 222 18% 9%;
+  --popover-foreground: 40 18% 90%;
+  --popover-border: 220 14% 18%;
+  --primary: 28 82% 56%;
+  --primary-foreground: 222 20% 6%;
+  --secondary: 222 18% 12%;
+  --secondary-foreground: 40 18% 90%;
+  --muted: 222 16% 14%;
+  --muted-foreground: 220 10% 55%;
+  --accent: 28 82% 56%;
+  --accent-foreground: 222 20% 6%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 98%;
-  --input: 30 12% 82%;
-  --ring: 25 60% 35%;
+  --input: 220 14% 18%;
+  --ring: 28 82% 56%;
 
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: 'Playfair Display', Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: 0.25rem;
+  --app-font-sans: 'Syne', sans-serif;
+  --app-font-serif: 'Syne', sans-serif;
+  --app-font-mono: 'DM Mono', monospace;
+  --radius: 0rem;
 
   --primary-border: hsl(var(--primary));
   --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
