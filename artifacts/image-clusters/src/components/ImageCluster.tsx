@@ -84,10 +84,20 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
   const total = images.length;
 
+  const clusterSeed = useMemo(() => hashId(clusterId), [clusterId]);
+
   const { basePositions, scatterPositions } = useMemo(
-    () => buildPositions(total, hashId(clusterId)),
-    [total, clusterId]
+    () => buildPositions(total, clusterSeed),
+    [total, clusterSeed]
   );
+
+  const spring = useMemo(() => ({
+    stiffHover: 66 + rand(clusterSeed * 41) * 28,
+    stiffRest:  52 + rand(clusterSeed * 43) * 24,
+    dampHover:  18 + rand(clusterSeed * 47) * 10,
+    dampRest:   25 + rand(clusterSeed * 53) * 10,
+    mass:        1.0 + rand(clusterSeed * 59) * 0.55,
+  }), [clusterSeed]);
 
   return (
     <div
@@ -109,8 +119,8 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
             style={{
               zIndex: hovered ? total - i + 1 : base.zIndex,
               boxShadow: hovered
-                ? "5px 14px 38px rgba(0,0,0,0.52), 3px 5px 10px rgba(0,0,0,0.30)"
-                : "4px 8px 20px rgba(0,0,0,0.42), 2px 3px 6px rgba(0,0,0,0.24)",
+                ? "6px 10px 14px rgba(0,0,0,0.60), 3px 4px 5px rgba(0,0,0,0.40)"
+                : "4px 7px 9px rgba(0,0,0,0.52), 2px 3px 3px rgba(0,0,0,0.32)",
             }}
             animate={
               hovered
@@ -119,9 +129,9 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
             }
             transition={{
               type: "spring",
-              stiffness: total === 1 ? 60 : hovered ? 80 : 68,
-              damping: total === 1 ? 28 : hovered ? 24 : 30,
-              mass: total === 1 ? 0.9 : 1.2,
+              stiffness: total === 1 ? 58 + rand(clusterSeed * 37) * 12 : hovered ? spring.stiffHover : spring.stiffRest,
+              damping:   total === 1 ? 26 + rand(clusterSeed * 61) * 6  : hovered ? spring.dampHover  : spring.dampRest,
+              mass: spring.mass,
               delay,
             }}
             data-testid={`cluster-image-${clusterId}-${i}`}
