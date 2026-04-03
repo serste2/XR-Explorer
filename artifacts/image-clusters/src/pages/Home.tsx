@@ -209,12 +209,12 @@ export default function Home() {
           zIndex: 0,
           backgroundImage: `url(${deskBg})`,
           backgroundSize: "cover",
-          backgroundPosition: "center center",
+          backgroundPosition: "center top",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "local",
           filter: "blur(3px)",
-          transform: "rotate(90deg) scale(1.65)",
-          transformOrigin: "center center",
+          transform: "scale(1.04)",
+          transformOrigin: "top center",
         }}
       />
       <header
