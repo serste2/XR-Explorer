@@ -243,8 +243,8 @@ export default function Home() {
           zIndex: 0,
           ...BG_SHARED,
           filter: "blur(3px)",
-          maskImage: "radial-gradient(ellipse 30% 28% at 50% 42%, transparent 0%, white 90%)",
-          WebkitMaskImage: "radial-gradient(ellipse 30% 28% at 50% 42%, transparent 0%, white 90%)",
+          maskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)",
+          WebkitMaskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)",
         }}
       />
 

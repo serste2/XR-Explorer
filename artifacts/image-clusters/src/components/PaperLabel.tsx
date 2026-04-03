@@ -155,7 +155,7 @@ const PAPERS: PaperStyle[] = [
   // 8 · Professional Learning — pale blue ruled notebook, binder crease, red margin
   {
     bg: "hsl(208 32% 91%)", accent: "hsl(208 28% 72%)", numColor: "hsl(208 45% 30%)",
-    text: "hsl(210 28% 18%)", edge: "none", strip: true, leftBorder: "hsl(4 60% 68%)",
+    text: "hsl(210 28% 18%)", edge: "none", strip: true, leftBorder: "hsl(4 60% 68%)", ruled: true,
     texture: "binderCrease",
   },
   // 9 · The CCIJ Hub — post-it orange, corner curl
@@ -425,15 +425,28 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
         }} />
       )}
 
-      {/* ── corner curl shadow (CCIJ Hub) ── */}
+      {/* ── corner curl shadow + sticky-residue ghost (CCIJ Hub) ── */}
       {paper.texture === "cornerCurl" && (
-        <div style={{
-          position: "absolute",
-          top: 0, right: 0,
-          width: 28, height: 28,
-          background: "linear-gradient(225deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.06) 40%, transparent 60%)",
-          pointerEvents: "none",
-        }} />
+        <>
+          {/* corner curl shadow */}
+          <div style={{
+            position: "absolute",
+            top: 0, right: 0,
+            width: 28, height: 28,
+            background: "linear-gradient(225deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.06) 40%, transparent 60%)",
+            pointerEvents: "none",
+          }} />
+          {/* sticky residue ghost — translucent yellowish rectangle where an adhesive note was peeled */}
+          <div style={{
+            position: "absolute",
+            top: 10, left: 30,
+            width: 48, height: 32,
+            background: "rgba(210,195,120,0.13)",
+            border: "1px solid rgba(180,160,80,0.10)",
+            borderRadius: 1,
+            pointerEvents: "none",
+          }} />
+        </>
       )}
 
       {/* ── ribbon hole punch (Choose & Wear) ── */}
