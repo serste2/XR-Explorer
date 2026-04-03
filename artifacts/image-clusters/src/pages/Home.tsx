@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ImageCluster } from "@/components/ImageCluster";
 import { PaperLabel } from "@/components/PaperLabel";
+import { usePaperSound } from "@/hooks/usePaperSound";
 import deskBg from "@assets/desk-bg.png";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
@@ -204,6 +205,7 @@ const SCATTER: { left: string; top: number; rotate: number; labelTop: number }[]
 
 export default function Home() {
   const [hoveredCluster, setHoveredCluster] = useState<string | null>(null);
+  const { play: playPaper } = usePaperSound();
 
   return (
     <div
@@ -355,7 +357,10 @@ export default function Home() {
                 <ImageCluster
                   images={cluster.images}
                   clusterId={cluster.id}
-                  onHoverChange={(h) => setHoveredCluster(h ? cluster.id : null)}
+                  onHoverChange={(h) => {
+                    setHoveredCluster(h ? cluster.id : null);
+                    if (h) playPaper(cluster.images.length);
+                  }}
                 />
               </div>
             );
