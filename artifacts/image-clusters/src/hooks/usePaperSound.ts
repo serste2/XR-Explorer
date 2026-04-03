@@ -94,22 +94,19 @@ export function usePaperSound() {
     }
   }
 
-  function play(numImages: number) {
-    const count = Math.min(numImages, 7);
-    // overall volume is 30 % of original; fade each subsequent swipe by 12 %
+  // delaysMs: the exact per-image animation delays in milliseconds,
+  // sourced directly from ImageCluster's scatter positions.
+  function play(delaysMs: number[]) {
+    const count = Math.min(delaysMs.length, 7);
     const baseVol = (0.28 + (count / 7) * 0.52) * 0.30;
+    const addBassIdx = count >= 5 ? count - 1 : -1;
 
     for (let i = 0; i < count; i++) {
-      const baseDelay = i * 70;
-      const jitter = rand01() * 20 - 10;
-      const delayMs = baseDelay + jitter;
-
+      const delayMs = delaysMs[i];
       const pitch = 0.82 + rand01() * 0.38;
-      const fadeFactor = Math.pow(0.88, i);          // each swipe 12 % quieter
+      const fadeFactor = Math.pow(0.88, i);
       const vol = baseVol * (0.72 + rand01() * 0.28) * fadeFactor;
-
-      const addBass = count >= 5 && i === count - 1;
-      playSwipe(delayMs, pitch, vol, addBass);
+      playSwipe(delayMs, pitch, vol, i === addBassIdx);
     }
   }
 

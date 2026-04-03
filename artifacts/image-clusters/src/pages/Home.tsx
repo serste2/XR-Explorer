@@ -343,10 +343,8 @@ export default function Home() {
                 <ImageCluster
                   images={cluster.images}
                   clusterId={cluster.id}
-                  onHoverChange={(h) => {
-                    setHoveredCluster(h ? cluster.id : null);
-                    if (h) playPaper(cluster.images.length);
-                  }}
+                  onHoverChange={(h) => setHoveredCluster(h ? cluster.id : null)}
+                  onPlay={playPaper}
                 />
               </div>
             );
