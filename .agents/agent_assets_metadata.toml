@@ -60,3 +60,9 @@ id = "QoSkORhThLuFu3x5totgJ"
 uri = "file://artifacts/image-clusters/src/assets/cluster3-img2.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "2DWmPiDfEcYCAN9JvCRGA"
+uri = "file://artifacts/image-clusters/src/assets/desk-bg.png"
+type = "image"
+title = "ccij newsroom desk background"

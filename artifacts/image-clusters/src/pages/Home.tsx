@@ -1,4 +1,5 @@
 import { ImageCluster } from "@/components/ImageCluster";
+import deskBg from "@assets/desk-bg.png";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
 import img02 from "@assets/XR-Explorer_0020_Layer-28_1775200518773.png";
@@ -127,7 +128,17 @@ export default function Home() {
   return (
     <div
       className="relative min-h-screen overflow-hidden"
-      style={{ background: BG }}
+      style={{
+        background: BG,
+        backgroundImage: `
+          linear-gradient(to bottom, hsl(38 20% 94% / 0.86) 0%, hsl(38 20% 94% / 0.80) 60%, hsl(38 20% 94% / 0.90) 100%),
+          url(${deskBg})
+        `,
+        backgroundSize: "cover",
+        backgroundPosition: "center top",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
+      }}
     >
       <header
         className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
