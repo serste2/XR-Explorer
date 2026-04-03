@@ -46,7 +46,16 @@ function buildPositions(total: number, clusterSeed: number) {
       const tx = (rand(clusterSeed + 1) - 0.5) * 28;
       const ty = (rand(clusterSeed + 2) - 0.5) * 18 - 10;
       const tr = (rand(clusterSeed + 3) - 0.5) * 14;
-      return { x: tx, y: ty, rotate: tr, scale: 1.03 };
+      return { x: tx, y: ty, rotate: tr, scale: 1.03, delay: 0 };
+    }
+
+    if (total === 2) {
+      const side = i === 0 ? -1 : 1;
+      const x = side * (135 + rand(clusterSeed * 3 + i * 7) * 25);
+      const y = (rand(clusterSeed * 5 + i * 11) - 0.5) * 28;
+      const rotate = side * (3 + rand(clusterSeed * 7 + i * 13) * 10);
+      const scale = 0.97 + rand(clusterSeed * 9 + i * 17) * 0.04;
+      return { x, y, rotate, scale, delay: i * 0.055 };
     }
 
     const baseAngle = (i / total) * 2 * Math.PI - Math.PI / 2;
