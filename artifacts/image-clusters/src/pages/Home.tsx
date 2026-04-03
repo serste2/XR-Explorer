@@ -177,30 +177,29 @@ const clusters = [
   },
 ];
 
-// labelTop: vertical offset of the label from the cluster's top position.
-// Kept ≤ 340 (within the cluster's own height) so the label stays visually
-// attached to its cluster, and computed so that (cluster.top + labelTop) is
-// at least 80 px above the nearest cluster in the next row.
+// labelTop = imageStackBottom − 35 → ~35 px of label top hidden under the last photo.
+// imageStackBottom ≈ 225 + numImages × 6  (derived from ImageCluster buildPositions).
+// Constraint: clusterTop + labelTop + 80 ≤ nextRowMinTop.
 const SCATTER: { left: string; top: number; rotate: number; labelTop: number }[] = [
   // row 1 — next row min top 340
-  { left: "2%",  top: 10,   rotate: -1.4, labelTop: 250 },
-  { left: "35%", top: 50,   rotate:  0.7, labelTop: 210 },
-  { left: "65%", top: 0,    rotate: -0.5, labelTop: 260 },
+  { left: "2%",  top: 10,   rotate: -1.4, labelTop: 202 }, // 2 imgs  → overlap 35 px
+  { left: "35%", top: 50,   rotate:  0.7, labelTop: 196 }, // 1 img   → overlap 35 px
+  { left: "65%", top: 0,    rotate: -0.5, labelTop: 220 }, // 5 imgs  → overlap 35 px
   // row 2 — next row min top 720
-  { left: "10%", top: 390,  rotate:  1.3, labelTop: 250 },
-  { left: "44%", top: 340,  rotate: -0.9, labelTop: 300 },
-  { left: "68%", top: 410,  rotate:  1.7, labelTop: 230 },
+  { left: "10%", top: 390,  rotate:  1.3, labelTop: 196 }, // 1 img   → overlap 35 px
+  { left: "44%", top: 340,  rotate: -0.9, labelTop: 208 }, // 3 imgs  → overlap 35 px
+  { left: "68%", top: 410,  rotate:  1.7, labelTop: 202 }, // 2 imgs  → overlap 35 px
   // row 3 — next row min top 1080
-  { left: "1%",  top: 770,  rotate: -0.4, labelTop: 230 },
-  { left: "32%", top: 720,  rotate:  1.1, labelTop: 280 },
-  { left: "63%", top: 750,  rotate: -1.6, labelTop: 250 },
+  { left: "1%",  top: 770,  rotate: -0.4, labelTop: 229 }, // 7 imgs  → overlap 38 px (max 230)
+  { left: "32%", top: 720,  rotate:  1.1, labelTop: 196 }, // 1 img   → overlap 35 px
+  { left: "63%", top: 750,  rotate: -1.6, labelTop: 202 }, // 2 imgs  → overlap 35 px
   // row 4 — next row min top 1460
-  { left: "13%", top: 1120, rotate:  0.6, labelTop: 260 },
-  { left: "45%", top: 1080, rotate: -1.3, labelTop: 300 },
-  { left: "65%", top: 1140, rotate:  0.8, labelTop: 240 },
+  { left: "13%", top: 1120, rotate:  0.6, labelTop: 202 }, // 2 imgs  → overlap 35 px
+  { left: "45%", top: 1080, rotate: -1.3, labelTop: 208 }, // 3 imgs  → overlap 35 px
+  { left: "65%", top: 1140, rotate:  0.8, labelTop: 196 }, // 1 img   → overlap 35 px
   // row 5 — last row, no next-row constraint
-  { left: "18%", top: 1480, rotate: -0.7, labelTop: 300 },
-  { left: "52%", top: 1460, rotate:  1.5, labelTop: 300 },
+  { left: "18%", top: 1480, rotate: -0.7, labelTop: 202 }, // 2 imgs  → overlap 35 px
+  { left: "52%", top: 1460, rotate:  1.5, labelTop: 196 }, // 1 img   → overlap 35 px
 ];
 
 export default function Home() {
