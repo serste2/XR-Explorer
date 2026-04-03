@@ -68,7 +68,7 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
             transition={{
               type: "spring",
               stiffness: hovered ? 90 : 75,
-              damping: hovered ? 18 : 24,
+              damping: hovered ? 26 : 32,
               mass: 1.1,
               delay: i * 0.045,
             }}
