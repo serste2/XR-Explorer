@@ -381,6 +381,7 @@ export default function Home() {
         <div className="relative w-full mt-8" style={{ height: 1640 }}>
 
           {/* ── layer 1: cluster images ── */}
+          {/* Explicit z-index creates stacking contexts so label layer (100/200) always wins */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
@@ -394,7 +395,7 @@ export default function Home() {
                   width: 400,
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "center center",
-                  zIndex: isHovered ? 999 : undefined,
+                  zIndex: isHovered ? 50 : 5,
                 }}
               >
                 <ImageCluster
@@ -408,7 +409,8 @@ export default function Home() {
             );
           })}
 
-          {/* ── layer 2: paper label badges — pinned to TOP of first image ── */}
+          {/* ── layer 2: paper label badges — absolutely pinned to top of first image ── */}
+          {/* z-index 100/200: always above any cluster wrapper (5/50) regardless of hover */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
@@ -420,20 +422,21 @@ export default function Home() {
                   left: pos.left,
                   top: pos.top,
                   width: 400,
-                  paddingTop: pos.labelOffsetY,
+                  height: CLUSTER_H,
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "200px 170px",
-                  // always above images (200+) so labels are never buried
-                  zIndex: isHovered ? 1000 : 500,
+                  zIndex: isHovered ? 200 : 100,
                 }}
               >
-                <PaperLabel
-                  idx={idx}
-                  title={cluster.title}
-                  clusterId={cluster.id}
-                  hovered={isHovered}
-                  numImages={cluster.images.length}
-                />
+                <div style={{ position: "absolute", top: pos.labelOffsetY, left: 0, right: 0 }}>
+                  <PaperLabel
+                    idx={idx}
+                    title={cluster.title}
+                    clusterId={cluster.id}
+                    hovered={isHovered}
+                    numImages={cluster.images.length}
+                  />
+                </div>
               </div>
             );
           })}
