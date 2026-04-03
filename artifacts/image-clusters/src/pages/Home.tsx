@@ -375,7 +375,7 @@ export default function Home() {
                   paddingTop: pos.labelTop,
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "200px 170px",
-                  zIndex: 500,
+                  zIndex: hoveredCluster === cluster.id ? 1000 : 100,
                 }}
               >
                 <PaperLabel

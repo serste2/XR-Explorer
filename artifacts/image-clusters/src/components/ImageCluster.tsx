@@ -38,7 +38,7 @@ function buildPositions(total: number, clusterSeed: number) {
       y: row * 9 - total * 3 + ry,
       rotate: side * (1.5 + i * 1.8) + rr,
       scale: 1 - i * 0.022,
-      zIndex: total - i,
+      zIndex: 200 + total - i,
     };
   });
 
@@ -118,7 +118,7 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
             key={`${clusterId}-img-${i}`}
             className="absolute"
             style={{
-              zIndex: hovered ? total - i + 1 : base.zIndex,
+              zIndex: hovered ? 200 + total - i + 1 : base.zIndex,
               // light from top-center-left: sharp contact shadow + blurred mid + long rightward tail
               boxShadow: hovered
                 ? "12px 6px 0px rgba(0,0,0,0.56), 22px 12px 20px rgba(0,0,0,0.30), 34px 20px 36px rgba(0,0,0,0.14)"
@@ -157,7 +157,7 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
         animate={{ opacity: hovered ? 0 : 1 }}
         transition={{ duration: 0.22 }}
-        style={{ zIndex: 30 }}
+        style={{ zIndex: 220 }}
       >
         <div
           className="flex items-center justify-center"
