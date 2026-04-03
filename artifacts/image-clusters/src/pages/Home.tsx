@@ -155,7 +155,23 @@ const clusters = [
   },
 ];
 
-const ROW_OFFSETS = [40, 80, 10, 55, 30, 60, 20, 70, 15, 50, 35, 65, 25, 75, 45];
+const SCATTER: { left: string; top: number; rotate: number }[] = [
+  { left: "2%",  top: 10,   rotate: -1.4 },
+  { left: "35%", top: 50,   rotate:  0.7 },
+  { left: "65%", top: 0,    rotate: -0.5 },
+  { left: "10%", top: 390,  rotate:  1.3 },
+  { left: "44%", top: 340,  rotate: -0.9 },
+  { left: "68%", top: 410,  rotate:  1.7 },
+  { left: "1%",  top: 770,  rotate: -0.4 },
+  { left: "32%", top: 720,  rotate:  1.1 },
+  { left: "63%", top: 750,  rotate: -1.6 },
+  { left: "13%", top: 1120, rotate:  0.6 },
+  { left: "45%", top: 1080, rotate: -1.3 },
+  { left: "65%", top: 1140, rotate:  0.8 },
+  { left: "4%",  top: 1480, rotate: -0.7 },
+  { left: "35%", top: 1510, rotate:  1.5 },
+  { left: "63%", top: 1460, rotate: -1.0 },
+];
 
 export default function Home() {
   return (
@@ -209,7 +225,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="relative min-h-screen flex flex-col items-center justify-center px-8 pt-24 pb-20">
+      <main className="relative flex flex-col items-center pt-24 pb-20">
 
         <div
           className="text-center z-10 pointer-events-none select-none px-10 py-8"
@@ -250,16 +266,22 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative w-full max-w-7xl mt-16">
-          <div className="flex flex-wrap justify-center gap-4 md:gap-2 items-start">
-            {clusters.map((cluster, idx) => (
+        <div className="relative w-full mt-8" style={{ height: 1900 }}>
+          {clusters.map((cluster, idx) => {
+            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
+            return (
               <div
                 key={cluster.id}
-                className="flex flex-col items-center"
-                style={{ marginTop: ROW_OFFSETS[idx] ?? 0 }}
+                className="absolute"
+                style={{
+                  left: pos.left,
+                  top: pos.top,
+                  transform: `rotate(${pos.rotate}deg)`,
+                  transformOrigin: "center center",
+                }}
               >
                 <ImageCluster images={cluster.images} clusterId={cluster.id} />
-                <div className="mt-5 text-center pointer-events-none select-none">
+                <div className="mt-3 text-center pointer-events-none select-none">
                   <span
                     style={{ color: TEXT_DIM, fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.65rem", letterSpacing: "0.2em" }}
                   >
@@ -267,8 +289,8 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
         <div
