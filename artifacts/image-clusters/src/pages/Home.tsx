@@ -182,13 +182,13 @@ const clusters = [
 //               overlapping the TOP portion of the first image.
 const SCATTER: { left: string; top: number; rotate: number; labelOffsetY: number }[] = [
   // ── upper desk — lamp sits top-left, coffee cup is mid-left (~x 12–26%)
-  //   cluster 0 starts at 34% (≈490px) to clear the cup's right edge (~375px)
-  // 0: Desert (2 imgs) — right of the coffee cup
-  { left: "34%", top:  30, rotate: -3.2, labelOffsetY: 68 },
-  // 1: Water (1 img) — center-right, near top, slight overlap with 0 right edge
-  { left: "50%", top:   0, rotate:  2.1, labelOffsetY: 75 },
-  // 2: Sewage (5 imgs, LARGE) — far right, big pile, top
-  { left: "62%", top:  25, rotate: -1.0, labelOffsetY: 65 },
+  //   clusters 0/1/2 spread in a triangle so none are cramped together
+  // 0: Desert (2 imgs) — right of the coffee cup, top-left anchor
+  { left: "34%", top:  20, rotate: -3.2, labelOffsetY: 68 },
+  // 1: Water (1 img) — center, tucked lower between 0 and 2
+  { left: "57%", top: 130, rotate:  2.1, labelOffsetY: 75 },
+  // 2: Sewage (5 imgs, LARGE) — far right, top-right anchor
+  { left: "67%", top:   5, rotate: -1.0, labelOffsetY: 65 },
 
   // ── middle desk — coffee cup ends at ~y 315; clusters start below it ───────
   // 3: Blind Eye (1 img) — left side, below the cup
@@ -355,7 +355,7 @@ export default function Home() {
                 fontFamily: "'DM Serif Display', serif",
                 color: TEXT_DARK,
                 fontWeight: 400,
-                fontSize: "clamp(4rem, 12vw, 9rem)",
+                fontSize: "clamp(2rem, 6vw, 4.5rem)",
                 letterSpacing: "-0.01em",
               }}
             >
