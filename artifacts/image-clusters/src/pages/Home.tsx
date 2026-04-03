@@ -3,7 +3,7 @@ import { ImageCluster } from "@/components/ImageCluster";
 import { PaperLabel } from "@/components/PaperLabel";
 import { MagnifyingCursor } from "@/components/MagnifyingCursor";
 import { usePaperSound } from "@/hooks/usePaperSound";
-import deskBg from "@assets/Cluttered_desk_of_a_journalist_in_action_(1)_1775213961904.png";
+import deskBg from "@assets/Cluttered_desk_of_a_journalist_in_action_(1)_1775217340663.png";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
 import img02 from "@assets/XR-Explorer_0020_Layer-28_1775200518773.png";

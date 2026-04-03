@@ -96,7 +96,8 @@ export function usePaperSound() {
 
   function play(numImages: number) {
     const count = Math.min(numImages, 7);
-    const baseVol = 0.28 + (count / 7) * 0.52;
+    // overall volume is 30 % of original; fade each subsequent swipe by 12 %
+    const baseVol = (0.28 + (count / 7) * 0.52) * 0.30;
 
     for (let i = 0; i < count; i++) {
       const baseDelay = i * 70;
@@ -104,7 +105,8 @@ export function usePaperSound() {
       const delayMs = baseDelay + jitter;
 
       const pitch = 0.82 + rand01() * 0.38;
-      const vol = baseVol * (0.72 + rand01() * 0.28);
+      const fadeFactor = Math.pow(0.88, i);          // each swipe 12 % quieter
+      const vol = baseVol * (0.72 + rand01() * 0.28) * fadeFactor;
 
       const addBass = count >= 5 && i === count - 1;
       playSwipe(delayMs, pitch, vol, addBass);
