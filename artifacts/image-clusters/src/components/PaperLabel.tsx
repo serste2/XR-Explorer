@@ -136,12 +136,13 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
     rgba(0,0,0,${(0.02 + rand(seed * 29) * 0.05).toFixed(3)}) 100%
   )`;
 
+  // light from top-center-left → sharp contact + blurred mid + long rightward tail
   const hardShadow = hasClip
-    ? "drop-shadow(6px 9px 0px rgba(0,0,0,0.62)) drop-shadow(3px 4px 0px rgba(0,0,0,0.32))"
+    ? "drop-shadow(8px 4px 0px rgba(0,0,0,0.58)) drop-shadow(16px 9px 14px rgba(0,0,0,0.28)) drop-shadow(26px 15px 24px rgba(0,0,0,0.12))"
     : undefined;
   const boxShadow = hasClip
     ? undefined
-    : "6px 9px 0px rgba(0,0,0,0.60), 3px 4px 0px rgba(0,0,0,0.28)";
+    : "8px 4px 0px rgba(0,0,0,0.54), 16px 9px 14px rgba(0,0,0,0.26), 26px 15px 24px rgba(0,0,0,0.11)";
 
   const padTop = hasClip
     ? paper.edge === "top" || paper.edge === "both" ? 20 : 12

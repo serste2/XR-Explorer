@@ -301,6 +301,40 @@ export default function Home() {
 
         <div className="relative w-full mt-8" style={{ height: 2050 }}>
 
+          {/* ── coffee stains ── z-index 5: above desk bg (0), under clusters (30) */}
+          {/* stain A: double ring — row-2 open left strip (0–128 px before cluster-4 at 10%) */}
+          <div aria-hidden="true" style={{
+            position: "absolute", left: 0, top: 505,
+            width: 128, height: 96, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
+            background: `radial-gradient(ellipse at center,
+              transparent 45%, rgba(188,118,42,0.84) 46%,
+              rgba(188,118,42,0.94) 54%, rgba(188,118,42,0.26) 62%, transparent 70%)`,
+            transform: "rotate(-11deg)",
+          }} />
+          <div aria-hidden="true" style={{
+            position: "absolute", left: 18, top: 540,
+            width: 82, height: 62, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
+            background: `radial-gradient(ellipse at center,
+              transparent 42%, rgba(168,100,28,0.78) 43%,
+              rgba(168,100,28,0.88) 52%, rgba(168,100,28,0.18) 60%, transparent 68%)`,
+            transform: "rotate(8deg)",
+          }} />
+          {/* stain B: single ring — row-4 open left strip (0–166 px before cluster-10 at 13%) */}
+          <div aria-hidden="true" style={{
+            position: "absolute", left: 4, top: 1210,
+            width: 154, height: 114, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
+            background: `radial-gradient(ellipse at center,
+              transparent 47%, rgba(192,122,44,0.86) 48%,
+              rgba(192,122,44,0.95) 56%, rgba(192,122,44,0.24) 64%, transparent 73%)`,
+            transform: "rotate(12deg)",
+          }} />
+          <div aria-hidden="true" style={{
+            position: "absolute", left: 12, top: 1234,
+            width: 132, height: 98, borderRadius: "50%", zIndex: 5, pointerEvents: "none",
+            background: `radial-gradient(ellipse at 44% 52%,
+              rgba(168,100,28,0.16) 0%, transparent 52%)`,
+          }} />
+
           {/* ── layer 1: cluster images ── z-index elevato solo sull'hovered */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };

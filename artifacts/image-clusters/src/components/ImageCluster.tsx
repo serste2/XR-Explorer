@@ -119,9 +119,10 @@ export function ImageCluster({ images, clusterId, onHoverChange }: ImageClusterP
             className="absolute"
             style={{
               zIndex: hovered ? total - i + 1 : base.zIndex,
+              // light from top-center-left: sharp contact shadow + blurred mid + long rightward tail
               boxShadow: hovered
-                ? "6px 10px 14px rgba(0,0,0,0.60), 3px 4px 5px rgba(0,0,0,0.40)"
-                : "4px 7px 9px rgba(0,0,0,0.52), 2px 3px 3px rgba(0,0,0,0.32)",
+                ? "12px 6px 0px rgba(0,0,0,0.56), 22px 12px 20px rgba(0,0,0,0.30), 34px 20px 36px rgba(0,0,0,0.14)"
+                : "8px 4px 0px rgba(0,0,0,0.52), 15px 8px 16px rgba(0,0,0,0.26), 24px 14px 28px rgba(0,0,0,0.11)",
             }}
             animate={
               hovered
