@@ -8,10 +8,8 @@ import img05 from "@assets/XR-Explorer_0000_Layer-35_1775202799135.png";
 import img06 from "@assets/XR-Explorer_0015_Layer-24_1775202799136.png";
 import img07 from "@assets/XR-Explorer_0005_Layer-33_1775202850615.png";
 import img08 from "@assets/XR-Explorer_0004_Layer-34_1775202850616.png";
-import img09 from "@assets/XR-Explorer_0003_Layer-36_1775202850616.png";
 import img10 from "@assets/XR-Explorer_0002_Layer-15_1775202850616.png";
 import img11 from "@assets/XR-Explorer_0001_Layer-14_1775202850616.png";
-import img12 from "@assets/XR-Explorer_0017_Layer-26_1775202947629.png";
 import img13 from "@assets/XR-Explorer_0014_Layer-23_1775202947629.png";
 import img14 from "@assets/XR-Explorer_0013_Layer-22_1775202947629.png";
 import img15 from "@assets/XR-Explorer_0012_Layer-21_1775202947629.png";
@@ -29,7 +27,14 @@ import newF from "@assets/XR-Explorer_0007_Layer-12_1775204260456.png";
 import newG from "@assets/XR-Explorer_0006_Layer-11_1775204260456.png";
 import newH from "@assets/XR-Explorer_0003_Layer-1_1775204260456.png";
 import newI from "@assets/XR-Explorer_0000_Layer-13_1775204260456.png";
-import newJ from "@assets/XR-Explorer_0017_Layer-26_1775204333560.png";
+import ccijNew from "@assets/XR-Explorer_0003_Layer-36_1775206350949.png";
+
+const BG = "hsl(38 20% 94%)";
+const TEXT_DARK = "hsl(220 18% 12%)";
+const TEXT_MID = "hsl(220 8% 45%)";
+const TEXT_DIM = "hsl(220 8% 62%)";
+const ACCENT = "hsl(4 78% 44%)";
+const BORDER = "hsl(36 14% 80%)";
 
 const clusters = [
   {
@@ -60,13 +65,12 @@ const clusters = [
       { src: img08, alt: "XR scene 8" },
       { src: img10, alt: "XR scene 10" },
       { src: img11, alt: "XR scene 11" },
-      { src: img12, alt: "XR scene 12" },
+      { src: ccijNew, alt: "CCIJ XR scene" },
     ],
   },
   {
     id: "cluster-5",
     images: [
-      { src: img09, alt: "XR scene 9" },
       { src: img13, alt: "XR scene 13" },
       { src: img14, alt: "XR scene 14" },
       { src: img15, alt: "XR scene 15" },
@@ -113,7 +117,6 @@ const clusters = [
     id: "cluster-11",
     images: [
       { src: newI, alt: "XR scene F1" },
-      { src: newJ, alt: "XR scene F2" },
     ],
   },
 ];
@@ -124,23 +127,23 @@ export default function Home() {
   return (
     <div
       className="relative min-h-screen overflow-hidden"
-      style={{ background: "hsl(222 20% 6%)" }}
+      style={{ background: BG }}
     >
       <header
         className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
-        style={{ borderBottom: "1px solid hsl(220 14% 14%)" }}
+        style={{ borderBottom: `1px solid ${BORDER}` }}
       >
         <div className="flex items-center gap-3">
           <span
             className="text-xs tracking-[0.25em] uppercase"
-            style={{ color: "hsl(28 82% 56%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+            style={{ color: ACCENT, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
             bottega di Serste
           </span>
-          <span style={{ color: "hsl(220 14% 22%)" }}>·</span>
+          <span style={{ color: BORDER }}>·</span>
           <span
             className="text-xs tracking-[0.2em] uppercase"
-            style={{ color: "hsl(220 10% 45%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+            style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
             CCIJ
           </span>
@@ -149,8 +152,8 @@ export default function Home() {
           {["Index", "Series", "About"].map((item) => (
             <span
               key={item}
-              className="text-xs tracking-[0.2em] uppercase cursor-pointer transition-opacity hover:opacity-50"
-              style={{ color: "hsl(220 10% 45%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+              className="text-xs tracking-[0.2em] uppercase cursor-pointer transition-opacity hover:opacity-40"
+              style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
             >
               {item}
             </span>
@@ -165,7 +168,7 @@ export default function Home() {
             className="leading-none"
             style={{
               fontFamily: "'DM Serif Display', serif",
-              color: "hsl(40 18% 90%)",
+              color: TEXT_DARK,
               fontWeight: 400,
               fontSize: "clamp(4rem, 12vw, 9rem)",
               letterSpacing: "-0.01em",
@@ -177,16 +180,16 @@ export default function Home() {
 
         <div
           className="text-center mb-16 z-10 pointer-events-none select-none max-w-2xl mx-auto"
-          style={{ borderTop: "1px solid hsl(220 14% 16%)", paddingTop: "1.25rem", marginTop: "1rem" }}
+          style={{ borderTop: `1px solid ${BORDER}`, paddingTop: "1.25rem", marginTop: "1rem" }}
         >
           <p
             className="text-sm leading-relaxed"
-            style={{ color: "hsl(220 10% 55%)", fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
+            style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
           >
-            <span style={{ color: "hsl(28 82% 56%)" }}>2D or 3D?</span>
+            <span style={{ color: ACCENT }}>2D or 3D?</span>
             {" "}Click on the image clusters and explore — some are portals,
             some contain selected media from past CCIJ events in XR.{" "}
-            <span style={{ color: "hsl(28 82% 56%)" }}>Have fun!</span>
+            <span style={{ color: ACCENT }}>Have fun!</span>
           </p>
         </div>
 
@@ -201,7 +204,7 @@ export default function Home() {
                 <ImageCluster images={cluster.images} clusterId={cluster.id} />
                 <div className="mt-5 text-center pointer-events-none select-none">
                   <span
-                    style={{ color: "hsl(220 10% 28%)", fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.65rem", letterSpacing: "0.2em" }}
+                    style={{ color: TEXT_DIM, fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.65rem", letterSpacing: "0.2em" }}
                   >
                     {String(idx + 1).padStart(2, "0")}
                   </span>
@@ -214,13 +217,13 @@ export default function Home() {
         <div
           className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-4 pointer-events-none select-none"
         >
-          <div style={{ height: "1px", width: 40, background: "hsl(220 14% 18%)" }} />
+          <div style={{ height: "1px", width: 40, background: BORDER }} />
           <span
-            style={{ color: "hsl(220 10% 30%)", fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.6rem", letterSpacing: "0.3em" }}
+            style={{ color: TEXT_DIM, fontFamily: "'DM Mono', monospace", fontWeight: 300, fontSize: "0.6rem", letterSpacing: "0.3em" }}
           >
             XR immersive journalism · bottega di Serste
           </span>
-          <div style={{ height: "1px", width: 40, background: "hsl(220 14% 18%)" }} />
+          <div style={{ height: "1px", width: 40, background: BORDER }} />
         </div>
       </main>
     </div>
