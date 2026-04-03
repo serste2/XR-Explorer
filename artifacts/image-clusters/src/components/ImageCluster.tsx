@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 
 interface ClusterImage {
@@ -11,54 +11,97 @@ interface ImageClusterProps {
   clusterId: string;
 }
 
-function getBasePosition(index: number, total: number) {
-  const side = index % 2 === 0 ? -1 : 1;
-  const row = Math.floor(index / 2);
-  return {
-    x: side * (6 + row * 12),
-    y: row * 8 - total * 3,
-    rotate: side * (2 + index * 2),
-    scale: 1 - index * 0.025,
-    zIndex: total - index,
-  };
+function hashId(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h >>> 0);
 }
 
-function getScatterPosition(index: number, total: number) {
-  const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
-  const radius = 160 + (index % 3) * 45;
-  return {
-    x: Math.cos(angle) * radius,
-    y: Math.sin(angle) * radius,
-    rotate: (index % 2 === 0 ? -1 : 1) * (8 + index * 5),
-    scale: 0.96 + (index % 3) * 0.02,
-  };
+function rand(seed: number): number {
+  const x = Math.sin(seed + 1) * 73856093;
+  return x - Math.floor(x);
+}
+
+function buildPositions(total: number, clusterSeed: number) {
+  const basePositions = Array.from({ length: total }, (_, i) => {
+    const side = i % 2 === 0 ? -1 : 1;
+    const row = Math.floor(i / 2);
+    const rx = (rand(clusterSeed * 3 + i * 7) - 0.5) * 10;
+    const ry = (rand(clusterSeed * 5 + i * 11) - 0.5) * 8;
+    const rr = (rand(clusterSeed * 7 + i * 13) - 0.5) * 5;
+    return {
+      x: side * (5 + row * 11) + rx,
+      y: row * 9 - total * 3 + ry,
+      rotate: side * (1.5 + i * 1.8) + rr,
+      scale: 1 - i * 0.022,
+      zIndex: total - i,
+    };
+  });
+
+  const scatterPositions = Array.from({ length: total }, (_, i) => {
+    if (total === 1) {
+      const tx = (rand(clusterSeed + 1) - 0.5) * 28;
+      const ty = (rand(clusterSeed + 2) - 0.5) * 18 - 10;
+      const tr = (rand(clusterSeed + 3) - 0.5) * 14;
+      return { x: tx, y: ty, rotate: tr, scale: 1.03 };
+    }
+
+    const baseAngle = (i / total) * 2 * Math.PI - Math.PI / 2;
+    const angleNoise = (rand(clusterSeed * 11 + i * 17) - 0.5) * 0.75;
+    const angle = baseAngle + angleNoise;
+
+    const baseRadius = 130 + (rand(clusterSeed * 13 + i * 19) * 80);
+    const x = Math.cos(angle) * baseRadius;
+    const y = Math.sin(angle) * baseRadius;
+
+    const baseRotate = (i % 2 === 0 ? -1 : 1) * (6 + i * 4);
+    const rotNoise = (rand(clusterSeed * 17 + i * 23) - 0.5) * 28;
+    const rotate = baseRotate + rotNoise;
+
+    const scale = 0.94 + rand(clusterSeed * 19 + i * 29) * 0.08;
+
+    const delay = i * 0.04 + rand(clusterSeed * 23 + i * 31) * 0.025;
+
+    return { x, y, rotate, scale, delay };
+  });
+
+  return { basePositions, scatterPositions };
 }
 
 export function ImageCluster({ images, clusterId }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
   const total = images.length;
 
+  const { basePositions, scatterPositions } = useMemo(
+    () => buildPositions(total, hashId(clusterId)),
+    [total, clusterId]
+  );
+
   return (
     <div
       className="relative flex items-center justify-center cursor-pointer"
-      style={{ width: 380, height: 320 }}
+      style={{ width: 400, height: 340 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-testid={`cluster-${clusterId}`}
     >
       {images.map((img, i) => {
-        const base = getBasePosition(i, total);
-        const scatter = getScatterPosition(i, total);
+        const base = basePositions[i];
+        const scatter = scatterPositions[i];
+        const delay = scatter.delay ?? i * 0.042;
 
         return (
           <motion.div
             key={`${clusterId}-img-${i}`}
             className="absolute"
             style={{
-              zIndex: hovered ? Math.round(scatter.scale * 10 + i) : base.zIndex,
+              zIndex: hovered ? total - i + 1 : base.zIndex,
               boxShadow: hovered
-                ? "0 16px 48px rgba(0,0,0,0.22), 0 4px 14px rgba(0,0,0,0.12)"
-                : "0 4px 16px rgba(0,0,0,0.14), 0 1px 4px rgba(0,0,0,0.08)",
+                ? "0 18px 52px rgba(0,0,0,0.24), 0 4px 16px rgba(0,0,0,0.13)"
+                : "0 4px 18px rgba(0,0,0,0.16), 0 1px 5px rgba(0,0,0,0.09)",
             }}
             animate={
               hovered
@@ -67,10 +110,10 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
             }
             transition={{
               type: "spring",
-              stiffness: hovered ? 90 : 75,
-              damping: hovered ? 26 : 32,
-              mass: 1.1,
-              delay: i * 0.045,
+              stiffness: total === 1 ? 60 : hovered ? 80 : 68,
+              damping: total === 1 ? 28 : hovered ? 24 : 30,
+              mass: total === 1 ? 0.9 : 1.2,
+              delay,
             }}
             data-testid={`cluster-image-${clusterId}-${i}`}
           >
@@ -81,8 +124,8 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
                 display: "block",
                 transition: "filter 0.5s ease",
                 filter: hovered
-                  ? "brightness(1.05) contrast(1.02)"
-                  : "brightness(0.9) contrast(0.97)",
+                  ? "brightness(1.06) contrast(1.02)"
+                  : "brightness(0.88) contrast(0.97)",
               }}
             />
           </motion.div>
@@ -92,20 +135,20 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
       <motion.div
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
         animate={{ opacity: hovered ? 0 : 1 }}
-        transition={{ duration: 0.25 }}
-        style={{ zIndex: 20 }}
+        transition={{ duration: 0.22 }}
+        style={{ zIndex: 30 }}
       >
         <div
           className="flex items-center justify-center"
           style={{
-            width: 44,
-            height: 44,
-            border: "1px solid hsl(4 78% 44% / 0.55)",
-            background: "hsl(38 20% 94% / 0.72)",
+            width: 42,
+            height: 42,
+            border: "1px solid hsl(4 78% 44% / 0.5)",
+            background: "hsl(38 20% 94% / 0.75)",
             backdropFilter: "blur(8px)",
           }}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="hsl(4 78% 44%)" strokeWidth="1.5">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="hsl(4 78% 44%)" strokeWidth="1.5">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
         </div>
