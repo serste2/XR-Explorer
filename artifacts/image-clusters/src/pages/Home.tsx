@@ -19,8 +19,6 @@ import img14 from "@assets/XR-Explorer_0013_Layer-22_1775202947629.png";
 import img15 from "@assets/XR-Explorer_0012_Layer-21_1775202947629.png";
 import img16 from "@assets/XR-Explorer_0011_Layer-20_1775202947629.png";
 import img17 from "@assets/XR-Explorer_0010_Layer-18_1775202947630.png";
-import img18 from "@assets/XR-Explorer_0009_Layer-17_1775202947630.png";
-import img19 from "@assets/XR-Explorer_0008_Layer-16_1775202947630.png";
 
 import newA from "@assets/XR-Explorer_0024_Layer-32_1775204154564.png";
 import newB from "@assets/XR-Explorer_0018_Layer-5_1775204154564.png";
@@ -119,8 +117,6 @@ const clusters = [
       { src: img15, alt: "Democracy Deferred 3" },
       { src: img16, alt: "Democracy Deferred 4" },
       { src: img17, alt: "Democracy Deferred 5" },
-      { src: img18, alt: "Democracy Deferred 6" },
-      { src: img19, alt: "Democracy Deferred 7" },
     ],
   },
   {
