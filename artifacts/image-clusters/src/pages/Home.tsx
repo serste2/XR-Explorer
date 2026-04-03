@@ -20,6 +20,17 @@ import img17 from "@assets/XR-Explorer_0010_Layer-18_1775202947630.png";
 import img18 from "@assets/XR-Explorer_0009_Layer-17_1775202947630.png";
 import img19 from "@assets/XR-Explorer_0008_Layer-16_1775202947630.png";
 
+import newA from "@assets/XR-Explorer_0024_Layer-32_1775204154564.png";
+import newB from "@assets/XR-Explorer_0018_Layer-5_1775204154564.png";
+import newC from "@assets/XR-Explorer_0016_Layer-25_1775204154565.png";
+import newD from "@assets/XR-Explorer_0023_Layer-31_1775204215405.png";
+import newE from "@assets/XR-Explorer_0022_Layer-30_1775204215405.png";
+import newF from "@assets/XR-Explorer_0007_Layer-12_1775204260456.png";
+import newG from "@assets/XR-Explorer_0006_Layer-11_1775204260456.png";
+import newH from "@assets/XR-Explorer_0003_Layer-1_1775204260456.png";
+import newI from "@assets/XR-Explorer_0000_Layer-13_1775204260456.png";
+import newJ from "@assets/XR-Explorer_0017_Layer-26_1775204333560.png";
+
 const clusters = [
   {
     id: "cluster-1",
@@ -47,7 +58,6 @@ const clusters = [
     images: [
       { src: img07, alt: "XR scene 7" },
       { src: img08, alt: "XR scene 8" },
-      { src: img09, alt: "XR scene 9" },
       { src: img10, alt: "XR scene 10" },
       { src: img11, alt: "XR scene 11" },
       { src: img12, alt: "XR scene 12" },
@@ -56,6 +66,7 @@ const clusters = [
   {
     id: "cluster-5",
     images: [
+      { src: img09, alt: "XR scene 9" },
       { src: img13, alt: "XR scene 13" },
       { src: img14, alt: "XR scene 14" },
       { src: img15, alt: "XR scene 15" },
@@ -65,9 +76,49 @@ const clusters = [
       { src: img19, alt: "XR scene 19" },
     ],
   },
+  {
+    id: "cluster-6",
+    images: [
+      { src: newA, alt: "XR scene A1" },
+      { src: newB, alt: "XR scene A2" },
+      { src: newC, alt: "XR scene A3" },
+    ],
+  },
+  {
+    id: "cluster-7",
+    images: [
+      { src: newD, alt: "XR scene B1" },
+      { src: newE, alt: "XR scene B2" },
+    ],
+  },
+  {
+    id: "cluster-8",
+    images: [
+      { src: newF, alt: "XR scene C1" },
+    ],
+  },
+  {
+    id: "cluster-9",
+    images: [
+      { src: newG, alt: "XR scene D1" },
+    ],
+  },
+  {
+    id: "cluster-10",
+    images: [
+      { src: newH, alt: "XR scene E1" },
+    ],
+  },
+  {
+    id: "cluster-11",
+    images: [
+      { src: newI, alt: "XR scene F1" },
+      { src: newJ, alt: "XR scene F2" },
+    ],
+  },
 ];
 
-const ROW_OFFSETS = [40, 80, 10, 55, 30];
+const ROW_OFFSETS = [40, 80, 10, 55, 30, 60, 20, 70, 15, 50, 35];
 
 export default function Home() {
   return (
@@ -111,8 +162,14 @@ export default function Home() {
 
         <div className="text-center mb-4 z-10 pointer-events-none select-none">
           <h1
-            className="text-7xl md:text-9xl leading-none tracking-tight"
-            style={{ fontFamily: "'Syne', sans-serif", color: "hsl(40 18% 90%)", fontWeight: 800, letterSpacing: "-0.02em" }}
+            className="leading-none"
+            style={{
+              fontFamily: "'DM Serif Display', serif",
+              color: "hsl(40 18% 90%)",
+              fontWeight: 400,
+              fontSize: "clamp(4rem, 12vw, 9rem)",
+              letterSpacing: "-0.01em",
+            }}
           >
             XR Explorer
           </h1>
