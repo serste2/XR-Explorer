@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 
 interface ClusterImage {
   src: string;
@@ -34,11 +34,9 @@ const SIZES = [
 
 export function ImageCluster({ images, clusterId }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   return (
     <div
-      ref={containerRef}
       className="relative flex items-center justify-center cursor-pointer"
       style={{ width: 300, height: 320 }}
       onMouseEnter={() => setHovered(true)}
