@@ -11,42 +11,58 @@ interface ImageClusterProps {
   clusterId: string;
 }
 
-const BASE_POSITIONS = [
-  { x: -10, y: -8, rotate: -6, scale: 1, zIndex: 2 },
-  { x: 55, y: -30, rotate: 8, scale: 0.92, zIndex: 1 },
-  { x: -55, y: 15, rotate: -12, scale: 0.88, zIndex: 3 },
-  { x: 30, y: 35, rotate: 5, scale: 0.95, zIndex: 4 },
-];
+function getBasePosition(index: number, total: number) {
+  const side = index % 2 === 0 ? -1 : 1;
+  const row = Math.floor(index / 2);
+  return {
+    x: side * (6 + row * 14),
+    y: row * 10 - (total * 4),
+    rotate: side * (3 + index * 2.5),
+    scale: 1 - index * 0.03,
+    zIndex: total - index,
+  };
+}
 
-const SCATTER_POSITIONS = [
-  { x: -180, y: -160, rotate: -30, scale: 1.08 },
-  { x: 200, y: -140, rotate: 25, scale: 1.04 },
-  { x: -160, y: 140, rotate: -20, scale: 1.0 },
-  { x: 170, y: 160, rotate: 18, scale: 1.06 },
-];
+function getScatterPosition(index: number, total: number) {
+  const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
+  const radius = 150 + (index % 3) * 40;
+  return {
+    x: Math.cos(angle) * radius,
+    y: Math.sin(angle) * radius,
+    rotate: (index % 2 === 0 ? -1 : 1) * (12 + index * 6),
+    scale: 0.94 + (index % 3) * 0.04,
+  };
+}
 
 const SIZES = [
-  { width: 190, height: 240 },
-  { width: 160, height: 200 },
-  { width: 140, height: 175 },
+  { width: 180, height: 220 },
+  { width: 155, height: 190 },
+  { width: 165, height: 205 },
+  { width: 145, height: 175 },
   { width: 170, height: 210 },
+  { width: 150, height: 185 },
+  { width: 160, height: 195 },
+  { width: 140, height: 170 },
+  { width: 175, height: 215 },
+  { width: 155, height: 190 },
 ];
 
 export function ImageCluster({ images, clusterId }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
+  const total = images.length;
 
   return (
     <div
       className="relative flex items-center justify-center cursor-pointer"
-      style={{ width: 300, height: 320 }}
+      style={{ width: 300, height: 300 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-testid={`cluster-${clusterId}`}
     >
       {images.map((img, i) => {
-        const base = BASE_POSITIONS[i] || BASE_POSITIONS[0];
-        const scatter = SCATTER_POSITIONS[i] || SCATTER_POSITIONS[0];
-        const size = SIZES[i] || SIZES[0];
+        const base = getBasePosition(i, total);
+        const scatter = getScatterPosition(i, total);
+        const size = SIZES[i % SIZES.length];
 
         return (
           <motion.div
@@ -55,31 +71,21 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
             style={{
               width: size.width,
               height: size.height,
-              zIndex: hovered ? scatter.scale * 10 : base.zIndex,
+              zIndex: hovered ? Math.round(scatter.scale * 10 + i) : base.zIndex,
               boxShadow: hovered
-                ? "0 20px 60px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.14)"
-                : "0 8px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.08)",
+                ? "0 20px 60px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.15)"
+                : "0 6px 20px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.10)",
             }}
             animate={
               hovered
-                ? {
-                    x: scatter.x,
-                    y: scatter.y,
-                    rotate: scatter.rotate,
-                    scale: scatter.scale,
-                  }
-                : {
-                    x: base.x,
-                    y: base.y,
-                    rotate: base.rotate,
-                    scale: base.scale,
-                  }
+                ? { x: scatter.x, y: scatter.y, rotate: scatter.rotate, scale: scatter.scale }
+                : { x: base.x, y: base.y, rotate: base.rotate, scale: base.scale }
             }
             transition={{
               type: "spring",
-              stiffness: hovered ? 220 : 180,
-              damping: hovered ? 22 : 26,
-              delay: i * 0.04,
+              stiffness: hovered ? 200 : 170,
+              damping: hovered ? 20 : 28,
+              delay: i * 0.035,
             }}
             data-testid={`cluster-image-${clusterId}-${i}`}
           >
@@ -89,17 +95,9 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
               className="w-full h-full object-cover"
               style={{
                 transition: "filter 0.4s ease",
-                filter: hovered ? "brightness(1.04) contrast(1.02)" : "brightness(0.95) contrast(0.98)",
-              }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background: hovered
-                  ? "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%)"
-                  : "linear-gradient(135deg, rgba(0,0,0,0.08) 0%, transparent 60%)",
-                transition: "background 0.4s ease",
-                mixBlendMode: "overlay",
+                filter: hovered
+                  ? "brightness(1.06) contrast(1.02)"
+                  : "brightness(0.92) contrast(0.98)",
               }}
             />
           </motion.div>
@@ -109,20 +107,20 @@ export function ImageCluster({ images, clusterId }: ImageClusterProps) {
       <motion.div
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
         animate={{ opacity: hovered ? 0 : 1 }}
-        transition={{ duration: 0.25 }}
-        style={{ zIndex: 10 }}
+        transition={{ duration: 0.2 }}
+        style={{ zIndex: 20 }}
       >
         <div
           className="rounded-full border flex items-center justify-center"
           style={{
-            width: 56,
-            height: 56,
-            borderColor: "hsl(25 60% 35% / 0.25)",
-            background: "hsl(35 18% 98% / 0.6)",
-            backdropFilter: "blur(4px)",
+            width: 52,
+            height: 52,
+            borderColor: "rgba(255,255,255,0.5)",
+            background: "rgba(0,0,0,0.25)",
+            backdropFilter: "blur(6px)",
           }}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="hsl(25 60% 35%)" strokeWidth="1.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
         </div>
