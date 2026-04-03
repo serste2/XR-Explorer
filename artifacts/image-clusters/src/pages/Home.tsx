@@ -176,21 +176,30 @@ const clusters = [
   },
 ];
 
-const SCATTER: { left: string; top: number; rotate: number }[] = [
-  { left: "2%",  top: 10,   rotate: -1.4 },
-  { left: "35%", top: 50,   rotate:  0.7 },
-  { left: "65%", top: 0,    rotate: -0.5 },
-  { left: "10%", top: 390,  rotate:  1.3 },
-  { left: "44%", top: 340,  rotate: -0.9 },
-  { left: "68%", top: 410,  rotate:  1.7 },
-  { left: "1%",  top: 770,  rotate: -0.4 },
-  { left: "32%", top: 720,  rotate:  1.1 },
-  { left: "63%", top: 750,  rotate: -1.6 },
-  { left: "13%", top: 1120, rotate:  0.6 },
-  { left: "45%", top: 1080, rotate: -1.3 },
-  { left: "65%", top: 1140, rotate:  0.8 },
-  { left: "18%", top: 1480, rotate: -0.7 },
-  { left: "52%", top: 1460, rotate:  1.5 },
+// labelTop: vertical offset of the label from the cluster's top position.
+// Kept ≤ 340 (within the cluster's own height) so the label stays visually
+// attached to its cluster, and computed so that (cluster.top + labelTop) is
+// at least 80 px above the nearest cluster in the next row.
+const SCATTER: { left: string; top: number; rotate: number; labelTop: number }[] = [
+  // row 1 — next row min top 340
+  { left: "2%",  top: 10,   rotate: -1.4, labelTop: 250 },
+  { left: "35%", top: 50,   rotate:  0.7, labelTop: 210 },
+  { left: "65%", top: 0,    rotate: -0.5, labelTop: 260 },
+  // row 2 — next row min top 720
+  { left: "10%", top: 390,  rotate:  1.3, labelTop: 250 },
+  { left: "44%", top: 340,  rotate: -0.9, labelTop: 300 },
+  { left: "68%", top: 410,  rotate:  1.7, labelTop: 230 },
+  // row 3 — next row min top 1080
+  { left: "1%",  top: 770,  rotate: -0.4, labelTop: 230 },
+  { left: "32%", top: 720,  rotate:  1.1, labelTop: 280 },
+  { left: "63%", top: 750,  rotate: -1.6, labelTop: 250 },
+  // row 4 — next row min top 1460
+  { left: "13%", top: 1120, rotate:  0.6, labelTop: 260 },
+  { left: "45%", top: 1080, rotate: -1.3, labelTop: 300 },
+  { left: "65%", top: 1140, rotate:  0.8, labelTop: 240 },
+  // row 5 — last row, no next-row constraint
+  { left: "18%", top: 1480, rotate: -0.7, labelTop: 300 },
+  { left: "52%", top: 1460, rotate:  1.5, labelTop: 300 },
 ];
 
 export default function Home() {
@@ -320,7 +329,7 @@ export default function Home() {
 
           {/* ── layer 2: paper label badges ── sempre sopra le immagini a riposo */}
           {clusters.map((cluster, idx) => {
-            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0 };
+            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelTop: 300 };
             return (
               <div
                 key={`label-${cluster.id}`}
@@ -329,7 +338,7 @@ export default function Home() {
                   left: pos.left,
                   top: pos.top,
                   width: 400,
-                  paddingTop: 348,
+                  paddingTop: pos.labelTop,
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "200px 170px",
                   zIndex: 500,
