@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "3LSpNp9ZUzyp9aUFWGXl4"
@@ -71,10 +70,28 @@ title = "ccij newsroom desk background"
 id = "Muf_gqoSCh1zGFoRtz5-D"
 uri = "file://attached_assets/desk-bg.png"
 type = "image"
-title = "top-down journalist desk noir"
+title = "dark mahogany wood grain texture"
 
 [[generated]]
 id = "667I-EnALrDIwLyYSZjWS"
 uri = "file://attached_assets/desk-bg-v2.png"
 type = "image"
 title = "wide overhead desk noir"
+
+[[outputs]]
+id = "hBOVJyiE7JRqyaT0xcNg6"
+uri = "file://attached_assets/stock_images/dark_desk_overhead_1.jpg"
+type = "image"
+title = "overhead flatlay dark wood desk with papers documents notebooks from above"
+
+[[outputs]]
+id = "iAtAmwQrJ5wMY1_HovBmC"
+uri = "file://attached_assets/stock_images/dark_desk_overhead_2.jpg"
+type = "image"
+title = "overhead flatlay dark wood desk with papers documents notebooks from above"
+
+[[outputs]]
+id = "ZAyK0cMi26lmeujPuORwx"
+uri = "file://attached_assets/stock_images/dark_desk_overhead_3.jpg"
+type = "image"
+title = "overhead flatlay dark wood desk with papers documents notebooks from above"

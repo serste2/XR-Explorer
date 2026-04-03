@@ -212,7 +212,7 @@ export default function Home() {
           backgroundPosition: "center top",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "local",
-          filter: "blur(3px)",
+          filter: "blur(2px)",
           transform: "scale(1.04)",
           transformOrigin: "top center",
         }}
