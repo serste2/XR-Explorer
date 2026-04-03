@@ -161,15 +161,22 @@ export default function Home() {
   return (
     <div
       className="relative min-h-screen overflow-hidden"
-      style={{
-        background: "hsl(30 15% 12%)",
-        backgroundImage: `url(${deskBg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center top",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
-      }}
+      style={{ background: "hsl(30 15% 12%)" }}
     >
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 0,
+          backgroundImage: `url(${deskBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center top",
+          backgroundRepeat: "no-repeat",
+          filter: "blur(3px)",
+          transform: "scale(1.04)",
+        }}
+      />
       <header
         className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
         style={{ borderBottom: `1px solid ${BORDER}` }}
