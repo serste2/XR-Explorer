@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PAPERS } from "./PaperLabel";
 
@@ -124,10 +124,12 @@ export function ClusterModal({ idx, title, link, linkType, origin, onClose }: Cl
   const embedUrl = linkType === "youtube" ? toYouTubeEmbed(link) : null;
   const num = String(idx + 1).padStart(2, "0");
   const isYoutube = linkType === "youtube";
-  const modalW = isYoutube ? 700 : 500;
 
   const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
   const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+
+  const modalW = Math.min(isYoutube ? 700 : 500, vw - 24);
+  const isMobileModal = vw < 640;
 
   const startX = `calc(-50% + ${origin.x - vw / 2}px)`;
   const startY = `calc(-50% + ${origin.y - vh / 2}px)`;
@@ -156,9 +158,12 @@ export function ClusterModal({ idx, title, link, linkType, origin, onClose }: Cl
           top: "50%",
           left: "50%",
           width: modalW,
+          maxHeight: isMobileModal ? "88dvh" : "92dvh",
+          overflowY: "auto",
+          overflowX: "hidden",
+          WebkitOverflowScrolling: "touch",
           backgroundColor: paper.bg,
           boxShadow: "0 40px 100px rgba(0,0,0,0.65), 0 10px 30px rgba(0,0,0,0.45)",
-          overflow: "hidden",
         }}
         initial={{ scale: 0.05, x: startX, y: startY, opacity: 0 }}
         animate={{ scale: 1, x: "-50%", y: "-50%", opacity: 1 }}
@@ -184,19 +189,37 @@ export function ClusterModal({ idx, title, link, linkType, origin, onClose }: Cl
 
           {/* close button */}
           <button
-            onClick={onClose}
-            style={{ position: "absolute", top: paper.strip ? 20 : 12, right: 16, background: "none", border: "none", cursor: "pointer", color: paper.numColor, fontSize: "1rem", lineHeight: 1, opacity: 0.6, padding: 6, fontFamily: "'DM Mono', monospace" }}
+            onClick={(e) => { e.stopPropagation(); onClose(); }}
+            style={{
+              position: "absolute",
+              top: paper.strip ? 16 : 8,
+              right: 10,
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              color: paper.numColor,
+              fontSize: isMobileModal ? "1.2rem" : "1rem",
+              lineHeight: 1,
+              opacity: 0.65,
+              padding: isMobileModal ? 12 : 6,
+              minWidth: 44,
+              minHeight: 44,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "'DM Mono', monospace",
+            }}
           >
             ✕
           </button>
 
           {/* number */}
-          <div style={{ fontFamily: "'DM Serif Display', serif", color: paper.numColor, fontSize: "3.5rem", fontWeight: 400, lineHeight: 1, opacity: washedJeans ? 0.78 : 1 }}>
+          <div style={{ fontFamily: "'DM Serif Display', serif", color: paper.numColor, fontSize: isMobileModal ? "2.8rem" : "3.5rem", fontWeight: 400, lineHeight: 1, opacity: washedJeans ? 0.78 : 1 }}>
             {num}
           </div>
 
           {/* title */}
-          <div style={{ fontFamily: "'DM Mono', monospace", color: paper.text, fontSize: "0.78rem", fontWeight: 300, letterSpacing: "0.04em", lineHeight: 1.55, marginTop: 10, maxWidth: 460, opacity: washedJeans ? 0.72 : 1 }}>
+          <div style={{ fontFamily: "'DM Mono', monospace", color: paper.text, fontSize: isMobileModal ? "0.82rem" : "0.78rem", fontWeight: 300, letterSpacing: "0.04em", lineHeight: 1.55, marginTop: 10, maxWidth: 460, opacity: washedJeans ? 0.72 : 1 }}>
             {title}
           </div>
 
@@ -223,22 +246,24 @@ export function ClusterModal({ idx, title, link, linkType, origin, onClose }: Cl
 
         {/* ── portal enter button ── */}
         {linkType === "portal" && (
-          <div style={{ position: "relative", zIndex: 2, padding: "14px 24px 28px", paddingLeft: padLeft }}>
+          <div style={{ position: "relative", zIndex: 2, padding: isMobileModal ? "16px 20px 32px" : "14px 24px 28px", paddingLeft: padLeft }}>
             <a
               href={link}
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                display: "inline-block",
+                display: "inline-flex",
+                alignItems: "center",
                 fontFamily: "'DM Mono', monospace",
-                fontSize: "0.65rem",
+                fontSize: isMobileModal ? "0.75rem" : "0.65rem",
                 fontWeight: 300,
                 letterSpacing: "0.16em",
                 color: paper.bg,
                 backgroundColor: paper.numColor,
-                padding: "11px 22px",
+                padding: isMobileModal ? "14px 28px" : "11px 22px",
                 textDecoration: "none",
                 textTransform: "uppercase",
+                minHeight: 44,
               }}
             >
               Enter Portal →

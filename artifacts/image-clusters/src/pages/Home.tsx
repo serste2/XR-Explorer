@@ -5,6 +5,8 @@ import { PaperLabel } from "@/components/PaperLabel";
 import { ClusterModal, ModalState } from "@/components/ClusterModal";
 import { MagnifyingCursor } from "@/components/MagnifyingCursor";
 import { usePaperSound } from "@/hooks/usePaperSound";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsTouch } from "@/hooks/useIsTouch";
 
 import img01 from "@assets/XR-Explorer_0021_Layer-29_1775200518773.png";
 import img02 from "@assets/XR-Explorer_0020_Layer-28_1775200518773.png";
@@ -251,6 +253,27 @@ const SCATTER: { left: string; top: number; rotate: number; labelOffsetY: number
   { left: "52%", top: 1140, rotate: -2.2, labelOffsetY: 80 },
 ];
 
+// ── mobile scatter — single organic column, left 2–12%, ~170px spacing ──
+// Labels are maxWidth:280 centred in the 400px wrapper; left ≤ 12% keeps them
+// inside the viewport on screens ≥ 350px (blob right edge ≤ 60+280+60 = 400px).
+const SCATTER_MOBILE: typeof SCATTER = [
+  { left: "10%", top:    20, rotate: -2.5, labelOffsetY: 68 },
+  { left:  "3%", top:   190, rotate:  1.8, labelOffsetY: 75 },
+  { left: "12%", top:   360, rotate: -1.5, labelOffsetY: 65 },
+  { left:  "2%", top:   530, rotate:  3.0, labelOffsetY: 82 },
+  { left: "11%", top:   700, rotate: -2.2, labelOffsetY: 70 },
+  { left:  "4%", top:   870, rotate:  1.5, labelOffsetY: 74 },
+  { left:  "9%", top:  1040, rotate:  2.5, labelOffsetY: 65 },
+  { left:  "2%", top:  1210, rotate: -3.0, labelOffsetY: 85 },
+  { left: "10%", top:  1380, rotate:  1.8, labelOffsetY: 72 },
+  { left:  "3%", top:  1550, rotate: -1.5, labelOffsetY: 75 },
+  { left: "11%", top:  1720, rotate:  2.8, labelOffsetY: 70 },
+  { left:  "2%", top:  1890, rotate: -2.0, labelOffsetY: 80 },
+  { left:  "7%", top:  2060, rotate:  1.5, labelOffsetY: 72 },
+  { left: "12%", top:  2230, rotate: -2.5, labelOffsetY: 80 },
+];
+const CONTAINER_H_MOBILE = 2230 + 340 + 80; // 2650
+
 // ── scatter bias: each cluster fans away from its nearest large neighbour ──
 // Computed at module level using a 1440px reference width.
 const REF_W = 1440;
@@ -295,10 +318,15 @@ export default function Home() {
   const [hoveredLabel, setHoveredLabel] = useState(false);
   const [openModal, setOpenModal] = useState<ModalState | null>(null);
   const { play: playPaper } = usePaperSound();
+  const isMobile = useIsMobile();
+  const isTouch = useIsTouch();
+
+  const activeScatter = isMobile ? SCATTER_MOBILE : SCATTER;
+  const containerH = isMobile ? CONTAINER_H_MOBILE : 1640;
 
   return (
     <div
-      className="relative min-h-screen overflow-hidden"
+      className="relative min-h-screen overflow-x-hidden"
       style={{ background: "hsl(30 15% 12%)" }}
     >
       {/* ── background layer 1: sharp base image ── */}
@@ -339,7 +367,7 @@ export default function Home() {
       />
 
       <header
-        className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6"
+        className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-4 sm:py-6 flex-wrap gap-2"
         style={{ borderBottom: `1px solid ${BORDER}` }}
       >
         <div className="flex items-center gap-3">
@@ -357,7 +385,7 @@ export default function Home() {
             Veza
           </span>
         </div>
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-4 sm:gap-6">
           {["Index", "Series", "About"].map((item) => (
             <span
               key={item}
@@ -370,10 +398,10 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="relative flex flex-col items-center pt-24 pb-20">
+      <main className="relative flex flex-col items-center pt-20 sm:pt-24 pb-20">
 
         <div
-          className="text-center z-10 pointer-events-none select-none px-10 py-8"
+          className="text-center z-10 pointer-events-none select-none px-5 sm:px-10 py-6 sm:py-8 w-full max-w-2xl mx-auto"
           style={{
             backgroundColor: "hsl(38 20% 94% / 0.75)",
             backdropFilter: "blur(3px)",
@@ -411,12 +439,11 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative w-full mt-8" style={{ height: 1640 }}>
+        <div className="relative w-full mt-8" style={{ height: containerH }}>
 
           {/* ── layer 1: cluster images ── */}
-          {/* Explicit z-index creates stacking contexts so label layer (100/200) always wins */}
           {clusters.map((cluster, idx) => {
-            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
+            const pos = activeScatter[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
             return (
               <div
@@ -442,12 +469,9 @@ export default function Home() {
             );
           })}
 
-          {/* ── layer 2: paper label badges — absolutely pinned to top of first image ── */}
-          {/* z-index 100/200: always above any cluster wrapper (5/50) regardless of hover.   */}
-          {/* Outer wrapper is pointer-events-none; inner label div re-enables events only     */}
-          {/* for the badge area so cluster hover/scatter still works underneath.              */}
+          {/* ── layer 2: paper label badges ── */}
           {clusters.map((cluster, idx) => {
-            const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
+            const pos = activeScatter[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
             return (
               <div
@@ -465,7 +489,15 @@ export default function Home() {
                 }}
               >
                 <div
-                  style={{ position: "absolute", top: pos.labelOffsetY, left: 0, right: 0, pointerEvents: "auto", cursor: "pointer" }}
+                  style={{
+                    position: "absolute",
+                    top: pos.labelOffsetY,
+                    left: 0,
+                    right: 0,
+                    pointerEvents: "auto",
+                    cursor: "pointer",
+                    minHeight: 44, // ensure tap target on mobile
+                  }}
                   onMouseEnter={() => setHoveredLabel(true)}
                   onMouseLeave={() => setHoveredLabel(false)}
                   onClick={(e) => {
@@ -507,10 +539,12 @@ export default function Home() {
       </main>
 
       {/* ── global futuristic magnifying cursor ── shown when any cluster is hovered */}
-      <MagnifyingCursor
-        warm={hoveredCluster !== null && !hoveredLabel}
-        hidden={hoveredLabel || openModal !== null}
-      />
+      {!isTouch && (
+        <MagnifyingCursor
+          warm={hoveredCluster !== null && !hoveredLabel}
+          hidden={hoveredLabel || openModal !== null}
+        />
+      )}
 
       {/* ── cluster modals ── */}
       <AnimatePresence>
