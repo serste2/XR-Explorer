@@ -4,11 +4,8 @@ interface MagnifyingCursorProps {
   active: boolean;
 }
 
-const COOL = "hsl(204 88% 62%)";
-const COOL_GLOW = "hsl(204 88% 62% / 0.45)";
-const WARM = "hsl(30 92% 60%)";
-const WARM_GLOW = "hsl(30 92% 60% / 0.45)";
-const TRANSITION = "stroke 0.55s cubic-bezier(0.4,0,0.2,1)";
+const RING = "hsl(30 92% 60%)";
+const GLOW = "hsl(30 92% 60% / 0.45)";
 
 export function MagnifyingCursor({ active }: MagnifyingCursorProps) {
   const [pos, setPos] = useState({ x: -300, y: -300 });
@@ -33,12 +30,15 @@ export function MagnifyingCursor({ active }: MagnifyingCursorProps) {
   }, []);
 
   useEffect(() => {
-    document.body.style.cursor = "none";
+    if (active) {
+      document.body.style.cursor = "none";
+    } else {
+      document.body.style.cursor = "";
+    }
     return () => { document.body.style.cursor = ""; };
-  }, []);
+  }, [active]);
 
-  const ring = active ? WARM : COOL;
-  const glow = active ? WARM_GLOW : COOL_GLOW;
+  if (!active) return null;
 
   return (
     <div
@@ -54,44 +54,12 @@ export function MagnifyingCursor({ active }: MagnifyingCursorProps) {
         overflow: "visible",
       }}
     >
-      <svg
-        width={56}
-        height={56}
-        viewBox="0 0 56 56"
-        style={{ overflow: "visible" }}
-      >
-        {/* soft glow halo behind lens frame */}
-        <circle
-          cx={20} cy={20} r={17}
-          fill="none"
-          style={{ stroke: glow, strokeWidth: 8, filter: "blur(5px)", transition: TRANSITION }}
-        />
-
-        {/* lens frame */}
-        <circle
-          cx={20} cy={20} r={17}
-          fill="none"
-          style={{ stroke: ring, strokeWidth: 1.6, transition: TRANSITION }}
-        />
-
-        {/* inner glowing ring */}
-        <circle
-          cx={20} cy={20} r={11}
-          fill="none"
-          style={{ stroke: glow, strokeWidth: 2.5, filter: "blur(2px)", transition: TRANSITION }}
-        />
-        <circle
-          cx={20} cy={20} r={11}
-          fill="none"
-          style={{ stroke: ring, strokeWidth: 0.9, opacity: 0.7, transition: TRANSITION }}
-        />
-
-        {/* handle */}
-        <line
-          x1={33} y1={33} x2={50} y2={50}
-          strokeLinecap="round"
-          style={{ stroke: ring, strokeWidth: 2.8, transition: TRANSITION }}
-        />
+      <svg width={56} height={56} viewBox="0 0 56 56" style={{ overflow: "visible" }}>
+        <circle cx={20} cy={20} r={17} fill="none" style={{ stroke: GLOW, strokeWidth: 8, filter: "blur(5px)" }} />
+        <circle cx={20} cy={20} r={17} fill="none" style={{ stroke: RING, strokeWidth: 1.6 }} />
+        <circle cx={20} cy={20} r={11} fill="none" style={{ stroke: GLOW, strokeWidth: 2.5, filter: "blur(2px)" }} />
+        <circle cx={20} cy={20} r={11} fill="none" style={{ stroke: RING, strokeWidth: 0.9, opacity: 0.7 }} />
+        <line x1={33} y1={33} x2={50} y2={50} strokeLinecap="round" style={{ stroke: RING, strokeWidth: 2.8 }} />
       </svg>
     </div>
   );
