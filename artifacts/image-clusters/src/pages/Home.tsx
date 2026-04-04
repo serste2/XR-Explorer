@@ -507,7 +507,10 @@ export default function Home() {
       </main>
 
       {/* ── global futuristic magnifying cursor ── shown when any cluster is hovered */}
-      <MagnifyingCursor active={hoveredCluster !== null && !hoveredLabel && openModal === null} />
+      <MagnifyingCursor
+        warm={hoveredCluster !== null && !hoveredLabel}
+        hidden={hoveredLabel || openModal !== null}
+      />
 
       {/* ── cluster modals ── */}
       <AnimatePresence>
