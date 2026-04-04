@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { ImageCluster } from "@/components/ImageCluster";
 import { PaperLabel } from "@/components/PaperLabel";
+import { ClusterModal, ModalState } from "@/components/ClusterModal";
 import { MagnifyingCursor } from "@/components/MagnifyingCursor";
 import { usePaperSound } from "@/hooks/usePaperSound";
 
@@ -59,6 +61,8 @@ const clusters = [
   {
     id: "cluster-1",
     title: "An Encroaching Desert Intensifies Nigeria's Farmer-Herder Crisis",
+    link: "https://www.youtube.com/live/XcOXSm-vvUg?si=FCfomUbLMGcF63rA&t=567",
+    linkType: "youtube" as const,
     images: [
       { src: img01, alt: "Voxels immersive room 1" },
       { src: img02, alt: "Voxels immersive room 2" },
@@ -67,6 +71,8 @@ const clusters = [
   {
     id: "cluster-8",
     title: "What the World Can Learn from Africa's Cradle of Water Reclamation",
+    link: "https://www.voxels.com/play?coords=S@3476E,1958S,2.5U",
+    linkType: "portal" as const,
     images: [
       { src: newF, alt: "Blind Eye exhibition" },
     ],
@@ -74,6 +80,8 @@ const clusters = [
   {
     id: "cluster-4",
     title: "Rivers of Sewage",
+    link: "https://www.spatial.io/s/The-CCIJ-ROS-VR-project-63a712e8c43aa50001b2cb3b?share=8558616441614142809",
+    linkType: "portal" as const,
     images: [
       { src: img07, alt: "Data Vault Canyon 1" },
       { src: img08, alt: "Data Vault Canyon 2" },
@@ -86,6 +94,8 @@ const clusters = [
   {
     id: "cluster-9",
     title: "Blind Eye",
+    link: "https://www.youtube.com/watch?v=DzdxW9FS3uI&list=PLIh-GqoRrwcHljED0m5W8kll652ql6e1E&index=4",
+    linkType: "youtube" as const,
     images: [
       { src: newG, alt: "CCIJ Voxels Wearables" },
     ],
@@ -93,6 +103,8 @@ const clusters = [
   {
     id: "cluster-12",
     title: "Dreadlocks and Discrimination",
+    link: "https://retro.voxels.com/play?coords=S@3472E,1951S,0.5U",
+    linkType: "portal" as const,
     images: [
       { src: b1, alt: "Data Viz Happenings 1" },
       { src: b2, alt: "Data Viz Happenings 2" },
@@ -102,6 +114,8 @@ const clusters = [
   {
     id: "cluster-2",
     title: "Ship at Sea",
+    link: "https://www.spatial.io/s/Ship-at-Sea-Building-data-sets-to-tell-powerful-stories-64661e3935291e90dcc83cb2?share=0",
+    linkType: "portal" as const,
     images: [
       { src: img03, alt: "Ship at Sea 1" },
       { src: img04, alt: "Ship at Sea 2" },
@@ -111,6 +125,8 @@ const clusters = [
   {
     id: "cluster-5",
     title: "Shield Your Vote",
+    link: "https://veza.news/shield-your-vote/",
+    linkType: "portal" as const,
     images: [
       { src: img13, alt: "Democracy Deferred 1" },
       { src: img14, alt: "Democracy Deferred 2" },
@@ -122,6 +138,8 @@ const clusters = [
   {
     id: "cluster-10",
     title: "Immersive Data Room",
+    link: "https://www.spatial.io/s/Immersive-Data-Room-Operating-and-Planned-Direct-Potable-Reuse-Projects-64e5de78230f2cf946ffda02?share=0",
+    linkType: "portal" as const,
     images: [
       { src: newH, alt: "Windhoek Direct Potable Reuse Plant" },
     ],
@@ -129,6 +147,8 @@ const clusters = [
   {
     id: "cluster-3",
     title: "Professional Learning Sessions",
+    link: "https://www.spatial.io/s/The-CCIJ-PL-Sessions-at-the-Data-Viz-Meetup-67bd78eea79ce56cedef4fab?share=3636250093955290690",
+    linkType: "portal" as const,
     images: [
       { src: img05, alt: "R.O.S. 1" },
       { src: img06, alt: "R.O.S. 2" },
@@ -138,6 +158,8 @@ const clusters = [
   {
     id: "cluster-13",
     title: "The CCIJ Hub",
+    link: "https://www.spatial.io/s/The-CCIJ-Hub-653bbc1e23b89f50d6285e4c?share=6468185125382993672",
+    linkType: "portal" as const,
     images: [
       { src: b4, alt: "CCIJ in Web3 — Slideshow Photography Exhibition" },
       { src: b6, alt: "CCIJ in Web3 — Data Visualization Lab" },
@@ -146,6 +168,8 @@ const clusters = [
   {
     id: "cluster-6",
     title: "The Data Vault Canyon",
+    link: "https://www.fortnite.com/@ccij/6120-3593-0647",
+    linkType: "portal" as const,
     images: [
       { src: newA, alt: "Glowing Paths 1" },
       { src: newB, alt: "Glowing Paths 2" },
@@ -155,6 +179,8 @@ const clusters = [
   {
     id: "cluster-11",
     title: "'Not the Kind of Life a Human Being Should Live'",
+    link: "https://www.spatial.io/s/Not-the-kind-of-life-a-human-being-should-live-6461c9310c6bee0fddb8c574?share=0",
+    linkType: "portal" as const,
     images: [
       { src: newI, alt: "Data Puddles WebXR" },
     ],
@@ -163,6 +189,8 @@ const clusters = [
   {
     id: "cluster-7",
     title: "Forest Is Life",
+    link: "https://veza.news/article/2025/10/27/forest-is-life-but-nigerias-last-rainforest-is-falling-fast/",
+    linkType: "portal" as const,
     images: [
       { src: newD, alt: "Not the Kind of Life 1" },
       { src: newE, alt: "Not the Kind of Life 2" },
@@ -171,6 +199,8 @@ const clusters = [
   {
     id: "cluster-14",
     title: "Choose & Wear",
+    link: "https://webxr.run/7VdZLz5JQx8Q6",
+    linkType: "portal" as const,
     images: [
       { src: b5, alt: "Choose & Wear — AR Swag CCIJ Hat and Beanie" },
     ],
@@ -262,6 +292,7 @@ const scatterBiasAngles: (number | undefined)[] = clusters.map((_, idx) => {
 
 export default function Home() {
   const [hoveredCluster, setHoveredCluster] = useState<string | null>(null);
+  const [openModal, setOpenModal] = useState<ModalState | null>(null);
   const { play: playPaper } = usePaperSound();
 
   return (
@@ -411,14 +442,16 @@ export default function Home() {
           })}
 
           {/* ── layer 2: paper label badges — absolutely pinned to top of first image ── */}
-          {/* z-index 100/200: always above any cluster wrapper (5/50) regardless of hover */}
+          {/* z-index 100/200: always above any cluster wrapper (5/50) regardless of hover.   */}
+          {/* Outer wrapper is pointer-events-none; inner label div re-enables events only     */}
+          {/* for the badge area so cluster hover/scatter still works underneath.              */}
           {clusters.map((cluster, idx) => {
             const pos = SCATTER[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
             return (
               <div
                 key={`label-${cluster.id}`}
-                className="absolute pointer-events-none select-none"
+                className="absolute select-none"
                 style={{
                   left: pos.left,
                   top: pos.top,
@@ -427,9 +460,22 @@ export default function Home() {
                   transform: `rotate(${pos.rotate}deg)`,
                   transformOrigin: "200px 170px",
                   zIndex: isHovered ? 200 : 100,
+                  pointerEvents: "none",
                 }}
               >
-                <div style={{ position: "absolute", top: pos.labelOffsetY, left: 0, right: 0 }}>
+                <div
+                  style={{ position: "absolute", top: pos.labelOffsetY, left: 0, right: 0, pointerEvents: "auto", cursor: "pointer" }}
+                  onClick={(e) => {
+                    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                    setOpenModal({
+                      idx,
+                      title: cluster.title,
+                      link: cluster.link,
+                      linkType: cluster.linkType,
+                      origin: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+                    });
+                  }}
+                >
                   <PaperLabel
                     idx={idx}
                     title={cluster.title}
@@ -459,6 +505,17 @@ export default function Home() {
 
       {/* ── global futuristic magnifying cursor ── shown when any cluster is hovered */}
       <MagnifyingCursor active={hoveredCluster !== null} />
+
+      {/* ── cluster modals ── */}
+      <AnimatePresence>
+        {openModal && (
+          <ClusterModal
+            key={`modal-${openModal.idx}`}
+            {...openModal}
+            onClose={() => setOpenModal(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

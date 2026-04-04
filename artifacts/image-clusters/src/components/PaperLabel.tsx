@@ -78,7 +78,7 @@ function burntPolygon(seed: number): string {
   return `polygon(${pts})`;
 }
 
-type TextureKind =
+export type TextureKind =
   | "plain"
   | "washedJeans"
   | "halfBurnt"
@@ -91,7 +91,7 @@ type TextureKind =
   | "laminateSheen"
   | "binderCrease";
 
-interface PaperStyle {
+export interface PaperStyle {
   bg: string;
   accent: string | null;
   numColor: string;
@@ -103,7 +103,7 @@ interface PaperStyle {
   texture: TextureKind;
 }
 
-const PAPERS: PaperStyle[] = [
+export const PAPERS: PaperStyle[] = [
   // 0 · An Encroaching Desert — sandy Sahel field notebook, soil-stained
   {
     bg: "hsl(36 48% 84%)", accent: "hsl(30 42% 60%)", numColor: "hsl(22 65% 38%)",
