@@ -292,6 +292,7 @@ const scatterBiasAngles: (number | undefined)[] = clusters.map((_, idx) => {
 
 export default function Home() {
   const [hoveredCluster, setHoveredCluster] = useState<string | null>(null);
+  const [hoveredLabel, setHoveredLabel] = useState(false);
   const [openModal, setOpenModal] = useState<ModalState | null>(null);
   const { play: playPaper } = usePaperSound();
 
@@ -465,6 +466,8 @@ export default function Home() {
               >
                 <div
                   style={{ position: "absolute", top: pos.labelOffsetY, left: 0, right: 0, pointerEvents: "auto", cursor: "pointer" }}
+                  onMouseEnter={() => setHoveredLabel(true)}
+                  onMouseLeave={() => setHoveredLabel(false)}
                   onClick={(e) => {
                     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                     setOpenModal({
@@ -504,7 +507,7 @@ export default function Home() {
       </main>
 
       {/* ── global futuristic magnifying cursor ── shown when any cluster is hovered */}
-      <MagnifyingCursor active={hoveredCluster !== null} />
+      <MagnifyingCursor active={hoveredCluster !== null && !hoveredLabel} />
 
       {/* ── cluster modals ── */}
       <AnimatePresence>
