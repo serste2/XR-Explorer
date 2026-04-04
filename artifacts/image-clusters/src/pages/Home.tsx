@@ -431,9 +431,7 @@ export default function Home() {
               className="text-sm leading-relaxed"
               style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}
             >
-              <span style={{ color: ACCENT }}>2D or 3D?</span>
-              {" "}Click on the image clusters and explore — some are portals,
-              some contain selected media from past CCIJ events in XR.{" "}
+              Click on the tags to explore — some lead to portals, some to selected media from CCIJ events in XR.{" "}
               <span style={{ color: ACCENT }}>Have fun!</span>
             </p>
           </div>
