@@ -75,7 +75,7 @@ const clusters = [
     link: "https://www.voxels.com/play?coords=S@3476E,1958S,2.5U",
     linkType: "portal" as const,
     images: [
-      { src: newF, alt: "Blind Eye exhibition" },
+      { src: newF, alt: "What the World Can Learn from Africa's Cradle of Water Reclamation 1" },
     ],
   },
   {
@@ -84,20 +84,20 @@ const clusters = [
     link: "https://www.spatial.io/s/The-CCIJ-ROS-VR-project-63a712e8c43aa50001b2cb3b?share=8558616441614142809",
     linkType: "portal" as const,
     images: [
-      { src: img07, alt: "Data Vault Canyon 1" },
-      { src: img08, alt: "Data Vault Canyon 2" },
-      { src: img10, alt: "Data Vault Canyon 3" },
-      { src: img11, alt: "Data Vault Canyon 4" },
-      { src: ccijNew, alt: "Data Vault Canyon 5" },
+      { src: img07, alt: "Rivers of Sewage 1" },
+      { src: img08, alt: "Rivers of Sewage 2" },
+      { src: img10, alt: "Rivers of Sewage 3" },
+      { src: img11, alt: "Rivers of Sewage 4" },
+      { src: ccijNew, alt: "Rivers of Sewage 5" },
     ],
   },
   {
     id: "cluster-4",
-    title: "Rivers of Sewage",
+    title: "Blind Eye",
     link: "https://www.youtube.com/watch?v=DzdxW9FS3uI&list=PLIh-GqoRrwcHljED0m5W8kll652ql6e1E&index=4",
     linkType: "youtube" as const,
     images: [
-      { src: newG, alt: "CCIJ Voxels Wearables" },
+      { src: newG, alt: "Blind Eye 1" },
     ],
   },
   {
