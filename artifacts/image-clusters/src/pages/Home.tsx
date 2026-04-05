@@ -59,27 +59,28 @@ const BG_SHARED = {
 };
 
 const clusters = [
+  // ── upper desk ────────────────────────────────────────────────
   {
     id: "cluster-1",
     title: "An Encroaching Desert Intensifies Nigeria's Farmer-Herder Crisis",
     link: "https://www.youtube.com/live/XcOXSm-vvUg?si=AOn-0Nze5GB47c-6&t=752",
     linkType: "youtube" as const,
     images: [
-      { src: img01, alt: "Voxels immersive room 1" },
-      { src: img02, alt: "Voxels immersive room 2" },
+      { src: img01, alt: "An Encroaching Desert 1" },
+      { src: img02, alt: "An Encroaching Desert 2" },
     ],
   },
   {
-    id: "cluster-2",
+    id: "cluster-8",
     title: "What the World Can Learn from Africa's Cradle of Water Reclamation",
     link: "https://www.voxels.com/play?coords=S@3476E,1958S,2.5U",
     linkType: "portal" as const,
     images: [
-      { src: newF, alt: "What the World Can Learn from Africa's Cradle of Water Reclamation 1" },
+      { src: newF, alt: "Water Reclamation 1" },
     ],
   },
   {
-    id: "cluster-3",
+    id: "cluster-4",
     title: "Rivers of Sewage",
     link: "https://www.spatial.io/s/The-CCIJ-ROS-VR-project-63a712e8c43aa50001b2cb3b?share=8558616441614142809",
     linkType: "portal" as const,
@@ -91,8 +92,9 @@ const clusters = [
       { src: ccijNew, alt: "Rivers of Sewage 5" },
     ],
   },
+  // ── middle desk ───────────────────────────────────────────────
   {
-    id: "cluster-4",
+    id: "cluster-9",
     title: "Blind Eye",
     link: "https://www.youtube.com/watch?v=DzdxW9FS3uI&list=PLIh-GqoRrwcHljED0m5W8kll652ql6e1E&index=4",
     linkType: "youtube" as const,
@@ -101,18 +103,18 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-5",
+    id: "cluster-12",
     title: "Dreadlocks and Discrimination",
     link: "https://retro.voxels.com/play?coords=S@3472E,1951S,0.5U",
     linkType: "portal" as const,
     images: [
-      { src: b1, alt: "Data Viz Happenings 1" },
-      { src: b2, alt: "Data Viz Happenings 2" },
-      { src: b3, alt: "Data Viz Happenings 3" },
+      { src: b1, alt: "Dreadlocks and Discrimination 1" },
+      { src: b2, alt: "Dreadlocks and Discrimination 2" },
+      { src: b3, alt: "Dreadlocks and Discrimination 3" },
     ],
   },
   {
-    id: "cluster-6",
+    id: "cluster-2",
     title: "Ship at Sea",
     link: "https://www.spatial.io/s/Ship-at-Sea-Building-data-sets-to-tell-powerful-stories-64661e3935291e90dcc83cb2?share=0",
     linkType: "portal" as const,
@@ -121,85 +123,88 @@ const clusters = [
       { src: img04, alt: "Ship at Sea 2" },
     ],
   },
+  // ── lower-middle desk ─────────────────────────────────────────
   {
-    id: "cluster-7",
+    id: "cluster-5",
     title: "Shield Your Vote",
     link: "https://veza.news/shield-your-vote/",
     linkType: "portal" as const,
     images: [
-      { src: newA, alt: "Shield Your Vote 1" },
-      { src: newB, alt: "Shield Your Vote 2" },
-      { src: newC, alt: "Shield Your Vote 3" },
-      { src: newD, alt: "Shield Your Vote 4" },
-      { src: newE, alt: "Shield Your Vote 5" },
-    ],
-  },
-  {
-    id: "cluster-8",
-    title: "Immersive Data Room",
-    link: "https://www.spatial.io/s/Immersive-Data-Room-63fa805c99d1d4000194b0c7?share=0",
-    linkType: "portal" as const,
-    images: [
-      { src: img05, alt: "Immersive Data Room 1" },
-    ],
-  },
-  {
-    id: "cluster-9",
-    title: "Professional Learning Sessions",
-    link: "https://www.spatial.io/s/Professional-Learning-Sessions-CCIJ-65eac6dca06768ac2447d8ff?share=0",
-    linkType: "portal" as const,
-    images: [
-      { src: img06, alt: "Professional Learning Sessions 1" },
-      { src: newH, alt: "Professional Learning Sessions 2" },
+      { src: img13, alt: "Shield Your Vote 1" },
+      { src: img14, alt: "Shield Your Vote 2" },
+      { src: img15, alt: "Shield Your Vote 3" },
+      { src: img16, alt: "Shield Your Vote 4" },
+      { src: img17, alt: "Shield Your Vote 5" },
     ],
   },
   {
     id: "cluster-10",
-    title: "The CCIJ Hub",
-    link: "https://www.spatial.io/s/CCIJ-Hub-6471d7f1c1f1f400016d85e8?share=0",
+    title: "Immersive Data Room",
+    link: "https://www.spatial.io/s/Immersive-Data-Room-Operating-and-Planned-Direct-Potable-Reuse-Projects-64e5de78230f2cf946ffda02?share=0",
     linkType: "portal" as const,
     images: [
-      { src: newI, alt: "The CCIJ Hub 1" },
-      { src: img13, alt: "The CCIJ Hub 2" },
+      { src: newH, alt: "Immersive Data Room 1" },
+    ],
+  },
+  {
+    id: "cluster-3",
+    title: "Professional Learning Sessions",
+    link: "https://www.spatial.io/s/The-CCIJ-PL-Sessions-at-the-Data-Viz-Meetup-67bd78eea79ce56cedef4fab?share=3636250093955290690",
+    linkType: "portal" as const,
+    images: [
+      { src: img05, alt: "Professional Learning Sessions 1" },
+      { src: img06, alt: "Professional Learning Sessions 2" },
+    ],
+  },
+  // ── lower desk ────────────────────────────────────────────────
+  {
+    id: "cluster-13",
+    title: "The CCIJ Hub",
+    link: "https://www.spatial.io/s/The-CCIJ-Hub-653bbc1e23b89f50d6285e4c?share=6468185125382993672",
+    linkType: "portal" as const,
+    images: [
+      { src: b4, alt: "The CCIJ Hub 1" },
+      { src: b6, alt: "The CCIJ Hub 2" },
+    ],
+  },
+  {
+    id: "cluster-6",
+    title: "The Data Vault Canyon",
+    link: "https://www.fortnite.com/@ccij/6120-3593-0647",
+    linkType: "portal" as const,
+    images: [
+      { src: newA, alt: "The Data Vault Canyon 1" },
+      { src: newB, alt: "The Data Vault Canyon 2" },
+      { src: newC, alt: "The Data Vault Canyon 3" },
     ],
   },
   {
     id: "cluster-11",
-    title: "The Data Vault Canyon",
-    link: "https://www.fortnite.com/@ccij/2115-1105-5476?lang=en-US",
+    title: "'Not the Kind of Life a Human Being Should Live'",
+    link: "https://www.spatial.io/s/Not-the-kind-of-life-a-human-being-should-live-6461c9310c6bee0fddb8c574?share=0",
     linkType: "portal" as const,
     images: [
-      { src: img14, alt: "The Data Vault Canyon 1" },
-      { src: img15, alt: "The Data Vault Canyon 2" },
-      { src: img16, alt: "The Data Vault Canyon 3" },
+      { src: newI, alt: "Not the Kind of Life 1" },
     ],
   },
+  // ── bottom desk ───────────────────────────────────────────────
   {
-    id: "cluster-12",
-    title: "Not the Kind of Life",
-    link: "https://www.spatial.io/s/Not-the-Kind-of-Life-64ed7abef31d1a15f1ff0c21?share=0",
-    linkType: "portal" as const,
-    images: [
-      { src: img17, alt: "Not the Kind of Life 1" },
-    ],
-  },
-  {
-    id: "cluster-13",
-    title: "Choose & Wear",
-    link: "https://webxr.run/7VdZLz5JQx8Q6",
-    linkType: "portal" as const,
-    images: [
-      { src: b5, alt: "Choose & Wear — AR Swag CCIJ Hat and Beanie" },
-    ],
-  },
-  {
-    id: "cluster-14",
+    id: "cluster-7",
     title: "Forest Is Life",
     link: "https://veza.news/article/2025/10/27/forest-is-life-but-nigerias-last-rainforest-is-falling-fast/",
     linkType: "portal" as const,
     images: [
-      { src: b4, alt: "Forest Is Life 1" },
-      { src: b6, alt: "Forest Is Life 2" },
+      { src: newD, alt: "Forest Is Life 1" },
+      { src: newE, alt: "Forest Is Life 2" },
+    ],
+  },
+  {
+    id: "cluster-14",
+    title: "Choose & Wear",
+    link: "https://webxr.run/7VdZLz5JQx8Q6",
+    linkType: "portal" as const,
+    images: [
+      { src: b5, alt: "Choose & Wear 1" },
     ],
   },
 ];
