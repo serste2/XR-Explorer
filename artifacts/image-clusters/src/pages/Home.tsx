@@ -70,7 +70,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-8",
+    id: "cluster-2",
     title: "What the World Can Learn from Africa's Cradle of Water Reclamation",
     link: "https://www.voxels.com/play?coords=S@3476E,1958S,2.5U",
     linkType: "portal" as const,
@@ -79,7 +79,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-4",
+    id: "cluster-3",
     title: "Rivers of Sewage",
     link: "https://www.spatial.io/s/The-CCIJ-ROS-VR-project-63a712e8c43aa50001b2cb3b?share=8558616441614142809",
     linkType: "portal" as const,
@@ -92,8 +92,8 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-9",
-    title: "Blind Eye",
+    id: "cluster-4",
+    title: "Rivers of Sewage",
     link: "https://www.youtube.com/watch?v=DzdxW9FS3uI&list=PLIh-GqoRrwcHljED0m5W8kll652ql6e1E&index=4",
     linkType: "youtube" as const,
     images: [
@@ -101,7 +101,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-12",
+    id: "cluster-5",
     title: "Dreadlocks and Discrimination",
     link: "https://retro.voxels.com/play?coords=S@3472E,1951S,0.5U",
     linkType: "portal" as const,
@@ -112,7 +112,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-2",
+    id: "cluster-6",
     title: "Ship at Sea",
     link: "https://www.spatial.io/s/Ship-at-Sea-Building-data-sets-to-tell-powerful-stories-64661e3935291e90dcc83cb2?share=0",
     linkType: "portal" as const,
@@ -122,7 +122,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-5",
+    id: "cluster-7",
     title: "Shield Your Vote",
     link: "https://veza.news/shield-your-vote/",
     linkType: "portal" as const,
@@ -135,7 +135,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-7",
+    id: "cluster-8",
     title: "Immersive Data Room",
     link: "https://www.spatial.io/s/Immersive-Data-Room-63fa805c99d1d4000194b0c7?share=0",
     linkType: "portal" as const,
@@ -144,7 +144,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-6",
+    id: "cluster-9",
     title: "Professional Learning Sessions",
     link: "https://www.spatial.io/s/Professional-Learning-Sessions-CCIJ-65eac6dca06768ac2447d8ff?share=0",
     linkType: "portal" as const,
@@ -164,7 +164,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-13",
+    id: "cluster-11",
     title: "The Data Vault Canyon",
     link: "https://www.fortnite.com/@ccij/2115-1105-5476?lang=en-US",
     linkType: "portal" as const,
@@ -175,7 +175,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-11",
+    id: "cluster-12",
     title: "Not the Kind of Life",
     link: "https://www.spatial.io/s/Not-the-Kind-of-Life-64ed7abef31d1a15f1ff0c21?share=0",
     linkType: "portal" as const,
@@ -184,7 +184,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-14",
+    id: "cluster-13",
     title: "Choose & Wear",
     link: "https://webxr.run/7VdZLz5JQx8Q6",
     linkType: "portal" as const,
@@ -193,7 +193,7 @@ const clusters = [
     ],
   },
   {
-    id: "cluster-3",
+    id: "cluster-14",
     title: "Forest Is Life",
     link: "https://veza.news/article/2025/10/27/forest-is-life-but-nigerias-last-rainforest-is-falling-fast/",
     linkType: "portal" as const,
