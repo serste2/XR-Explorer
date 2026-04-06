@@ -12,6 +12,8 @@ interface ImageClusterProps {
   onHoverChange?: (hovered: boolean) => void;
   onPlay?: (delaysMs: number[]) => void;
   scatterBias?: number;
+  isMobile?: boolean;
+  scatterScale?: number;
 }
 
 function hashId(str: string): number {
@@ -91,7 +93,7 @@ function buildPositions(total: number, clusterSeed: number) {
   return { basePositions, scatterPositions };
 }
 
-export function ImageCluster({ images, clusterId, onHoverChange, onPlay, scatterBias }: ImageClusterProps) {
+export function ImageCluster({ images, clusterId, onHoverChange, onPlay, scatterBias, isMobile, scatterScale }: ImageClusterProps) {
   const [hovered, setHovered] = useState(false);
   const total = images.length;
 
@@ -102,10 +104,11 @@ export function ImageCluster({ images, clusterId, onHoverChange, onPlay, scatter
     [total, clusterSeed]
   );
 
-  const scatterPositions = useMemo(
-    () => (scatterBias != null ? applyBiasToScatter(rawScatter, scatterBias) : rawScatter),
-    [rawScatter, scatterBias]
-  );
+  const scatterPositions = useMemo(() => {
+    const biased = scatterBias != null ? applyBiasToScatter(rawScatter, scatterBias) : rawScatter;
+    if (!scatterScale || scatterScale === 1) return biased;
+    return biased.map(s => ({ ...s, x: s.x * scatterScale, y: s.y * scatterScale }));
+  }, [rawScatter, scatterBias, scatterScale]);
 
   const spring = useMemo(() => ({
     stiffHover: 38 + rand(clusterSeed * 41) * 18,
@@ -118,7 +121,7 @@ export function ImageCluster({ images, clusterId, onHoverChange, onPlay, scatter
   return (
     <div
       className="relative flex items-center justify-center"
-      style={{ width: 400, height: 340 }}
+      style={{ width: isMobile ? 240 : 400, height: isMobile ? 200 : 340 }}
       onMouseEnter={() => {
         setHovered(true);
         onHoverChange?.(true);
@@ -161,6 +164,7 @@ export function ImageCluster({ images, clusterId, onHoverChange, onPlay, scatter
               alt={img.alt}
               style={{
                 display: "block",
+                maxWidth: isMobile ? 155 : undefined,
                 transition: "filter 0.5s ease",
                 filter: hovered
                   ? "brightness(1.06) contrast(1.02)"

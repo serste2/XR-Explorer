@@ -58,6 +58,14 @@ const BG_SHARED = {
   backgroundAttachment: "local" as const,
 };
 
+const BG_MOBILE = {
+  backgroundImage: `url(${deskBgUrl})`,
+  backgroundSize: "130% auto",
+  backgroundPosition: "0% 0%",
+  backgroundRepeat: "no-repeat" as const,
+  backgroundAttachment: "local" as const,
+};
+
 const clusters = [
   // ── upper desk ────────────────────────────────────────────────
   {
@@ -227,22 +235,22 @@ const SCATTER: { left: string; top: number; rotate: number; labelOffsetY: number
 ];
 
 const SCATTER_MOBILE: typeof SCATTER = [
-  { left: "10%", top: 20, rotate: -2.5, labelOffsetY: 68 },
-  { left: "3%", top: 190, rotate: 1.8, labelOffsetY: 75 },
-  { left: "12%", top: 360, rotate: -1.5, labelOffsetY: 65 },
-  { left: "2%", top: 530, rotate: 3.0, labelOffsetY: 82 },
-  { left: "11%", top: 700, rotate: -2.2, labelOffsetY: 70 },
-  { left: "4%", top: 870, rotate: 1.5, labelOffsetY: 74 },
-  { left: "9%", top: 1040, rotate: 2.5, labelOffsetY: 65 },
-  { left: "2%", top: 1210, rotate: -3.0, labelOffsetY: 85 },
-  { left: "10%", top: 1380, rotate: 1.8, labelOffsetY: 72 },
-  { left: "3%", top: 1550, rotate: -1.5, labelOffsetY: 75 },
-  { left: "11%", top: 1720, rotate: 2.8, labelOffsetY: 70 },
-  { left: "2%", top: 1890, rotate: -2.0, labelOffsetY: 80 },
-  { left: "7%", top: 2060, rotate: 1.5, labelOffsetY: 72 },
-  { left: "12%", top: 2230, rotate: -2.5, labelOffsetY: 80 },
+  { left: "5%",  top: 30,   rotate: -2.5, labelOffsetY: 44 },
+  { left: "38%", top: 250,  rotate:  1.8, labelOffsetY: 48 },
+  { left: "5%",  top: 470,  rotate: -1.5, labelOffsetY: 40 },
+  { left: "38%", top: 690,  rotate:  3.0, labelOffsetY: 52 },
+  { left: "5%",  top: 910,  rotate: -2.0, labelOffsetY: 46 },
+  { left: "38%", top: 1130, rotate:  1.5, labelOffsetY: 42 },
+  { left: "5%",  top: 1350, rotate:  2.5, labelOffsetY: 48 },
+  { left: "38%", top: 1570, rotate: -1.5, labelOffsetY: 44 },
+  { left: "5%",  top: 1790, rotate: -3.0, labelOffsetY: 50 },
+  { left: "38%", top: 2010, rotate:  1.8, labelOffsetY: 42 },
+  { left: "5%",  top: 2230, rotate:  2.8, labelOffsetY: 44 },
+  { left: "38%", top: 2450, rotate: -2.0, labelOffsetY: 48 },
+  { left: "5%",  top: 2670, rotate: -1.5, labelOffsetY: 44 },
+  { left: "38%", top: 2890, rotate:  2.5, labelOffsetY: 50 },
 ];
-const CONTAINER_H_MOBILE = 2650;
+const CONTAINER_H_MOBILE = 3200;
 const REF_W = 1440;
 const CLUSTER_W = 400;
 const CLUSTER_H = 340;
@@ -289,12 +297,15 @@ export default function Home() {
 
   const activeScatter = isMobile ? SCATTER_MOBILE : SCATTER;
   const containerH = isMobile ? CONTAINER_H_MOBILE : 1640;
+  const clusterW = isMobile ? 240 : CLUSTER_W;
+  const clusterH = isMobile ? 200 : CLUSTER_H;
+  const bg = isMobile ? BG_MOBILE : BG_SHARED;
 
   return (
     <div className="relative min-h-screen overflow-x-hidden" style={{ background: "hsl(30 15% 12%)" }}>
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...BG_SHARED }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...BG_SHARED, filter: "blur(1.5px)", maskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)", WebkitMaskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)" }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...BG_SHARED, filter: "blur(3px)", maskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)", WebkitMaskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...bg }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...bg, filter: "blur(1.5px)", maskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)", WebkitMaskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...bg, filter: "blur(3px)", maskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)", WebkitMaskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)" }} />
 
       <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-4 sm:py-6 flex-wrap gap-2" style={{ borderBottom: `1px solid ${BORDER}` }}>
         <div className="flex items-center gap-3">
@@ -327,8 +338,8 @@ export default function Home() {
             const pos = activeScatter[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
             return (
-              <div key={cluster.id} className="absolute" style={{ left: pos.left, top: pos.top, width: 400, transform: `rotate(${pos.rotate}deg)`, transformOrigin: "center center", zIndex: isHovered ? 50 : 5 }}>
-                <ImageCluster images={cluster.images} clusterId={cluster.id} onHoverChange={(h) => setHoveredCluster(h ? cluster.id : null)} onPlay={playPaper} scatterBias={scatterBiasAngles[idx]} />
+              <div key={cluster.id} className="absolute" style={{ left: pos.left, top: pos.top, width: clusterW, transform: `rotate(${pos.rotate}deg)`, transformOrigin: "center center", zIndex: isHovered ? 50 : 5 }}>
+                <ImageCluster images={cluster.images} clusterId={cluster.id} onHoverChange={(h) => setHoveredCluster(h ? cluster.id : null)} onPlay={playPaper} scatterBias={scatterBiasAngles[idx]} isMobile={isMobile} scatterScale={isMobile ? 0.45 : undefined} />
               </div>
             );
           })}
@@ -336,13 +347,15 @@ export default function Home() {
           {clusters.map((cluster, idx) => {
             const pos = activeScatter[idx] ?? { left: "5%", top: idx * 380, rotate: 0, labelOffsetY: 70 };
             const isHovered = hoveredCluster === cluster.id;
+            const originX = clusterW / 2;
+            const originY = clusterH / 2;
             return (
-              <div key={`label-${cluster.id}`} className="absolute select-none" style={{ left: pos.left, top: pos.top, width: 400, height: CLUSTER_H, transform: `rotate(${pos.rotate}deg)`, transformOrigin: "200px 170px", zIndex: isHovered ? 200 : 100, pointerEvents: "none" }}>
+              <div key={`label-${cluster.id}`} className="absolute select-none" style={{ left: pos.left, top: pos.top, width: clusterW, height: clusterH, transform: `rotate(${pos.rotate}deg)`, transformOrigin: `${originX}px ${originY}px`, zIndex: isHovered ? 200 : 100 + (clusters.length - idx), pointerEvents: "none" }}>
                 <div style={{ position: "absolute", top: pos.labelOffsetY, left: 0, right: 0, pointerEvents: "auto", cursor: "pointer", minHeight: 44 }} onMouseEnter={() => setHoveredLabel(true)} onMouseLeave={() => setHoveredLabel(false)} onClick={(e) => {
                   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                   setOpenModal({ idx, title: cluster.title, link: cluster.link, linkType: cluster.linkType, origin: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } });
                 }}>
-                  <PaperLabel idx={idx} title={cluster.title} clusterId={cluster.id} hovered={isHovered} numImages={cluster.images.length} />
+                  <PaperLabel idx={idx} title={cluster.title} clusterId={cluster.id} hovered={isHovered} numImages={cluster.images.length} isMobile={isMobile} />
                 </div>
               </div>
             );

@@ -196,9 +196,10 @@ interface PaperLabelProps {
   clusterId: string;
   hovered: boolean;
   numImages: number;
+  isMobile?: boolean;
 }
 
-export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperLabelProps) {
+export function PaperLabel({ idx, title, clusterId, hovered, numImages, isMobile }: PaperLabelProps) {
   const seed = useMemo(() => hashId(clusterId), [clusterId]);
 
   const paper = PAPERS[idx % PAPERS.length];
@@ -264,7 +265,7 @@ export function PaperLabel({ idx, title, clusterId, hovered, numImages }: PaperL
         mass: 0.5 + rand(seed * 79) * 0.5,
       }}
       style={{
-        maxWidth: 280,
+        maxWidth: isMobile ? 225 : 280,
         margin: "0 auto",
         filter: SHADOW_DROP,
       }}
