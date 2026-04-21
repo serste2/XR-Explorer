@@ -307,17 +307,12 @@ export default function Home() {
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...bg, filter: "blur(1.5px)", maskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)", WebkitMaskImage: "radial-gradient(ellipse 55% 50% at 50% 42%, transparent 0%, white 78%)" }} />
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, ...bg, filter: "blur(3px)", maskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)", WebkitMaskImage: "radial-gradient(ellipse 18% 16% at 50% 42%, transparent 0%, white 95%)" }} />
 
-      <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-4 sm:py-6 flex-wrap gap-2" style={{ borderBottom: `1px solid ${BORDER}` }}>
+      <header className="absolute top-0 left-0 right-0 z-50 flex items-center px-4 sm:px-8 py-4 sm:py-6" style={{ borderBottom: `1px solid ${BORDER}` }}>
         <div className="flex items-center gap-3">
-          <span className="text-xs tracking-[0.25em] uppercase" style={{ color: ACCENT, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}>CCIJ</span>
+          <a href="https://ccij.io" target="_blank" rel="noopener noreferrer" className="text-xs tracking-[0.25em] uppercase transition-opacity hover:opacity-60" style={{ color: ACCENT, fontFamily: "'DM Mono', monospace", fontWeight: 300, textDecoration: "none" }}>CCIJ</a>
           <span style={{ color: BORDER }}>·</span>
-          <span className="text-xs tracking-[0.2em] uppercase" style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}>Veza</span>
+          <a href="https://veza.news" target="_blank" rel="noopener noreferrer" className="text-xs tracking-[0.2em] uppercase transition-opacity hover:opacity-60" style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300, textDecoration: "none" }}>Veza</a>
         </div>
-        <nav className="flex items-center gap-4 sm:gap-6">
-          {["Index", "Series", "About"].map((item) => (
-            <span key={item} className="text-xs tracking-[0.2em] uppercase cursor-pointer transition-opacity hover:opacity-40" style={{ color: TEXT_MID, fontFamily: "'DM Mono', monospace", fontWeight: 300 }}>{item}</span>
-          ))}
-        </nav>
       </header>
 
       <main className="relative flex flex-col items-center pt-20 sm:pt-24 pb-20">
